@@ -1,6 +1,6 @@
 # sebaviglione.com
 
-Código fuente de mi sitio personal [sebaviglione.com](https://sebaviglione.com): perfil de desarrollador backend con case studies de los sistemas que construí (Cotizador, Depósitos CPS, Arce). El contenido comercial para empresas vive en `/servicios`, sin enlace desde la navegación. Bilingüe ES/EN, export estático desplegado en Netlify.
+Código fuente de mi sitio personal [sebaviglione.com](https://sebaviglione.com): software a medida para empresas, con case studies de los sistemas que construí (Cotizador, Depósitos CPS, Arce). La portada le habla primero a un cliente y después a un reclutador; `/servicios` es su versión corta, para mandar por enlace. Bilingüe ES/EN, export estático desplegado en Netlify.
 
 ## Stack
 

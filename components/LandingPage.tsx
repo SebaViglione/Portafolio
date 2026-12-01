@@ -13,6 +13,7 @@ import { GitHubIcon, LinkedInIcon } from '@/components/BrandIcons';
 import { CustomCursor } from '@/components/CustomCursor';
 import { BackgroundGrid } from '@/components/BackgroundGrid';
 import { ProjectShowcase } from '@/components/ProjectShowcase';
+import { ReasonsGrid, ServicesGrid } from '@/components/ServiceSections';
 import { SiteCard } from '@/components/SiteCard';
 import BlurText from '@/components/ui/BlurText';
 import SpotlightCard from '@/components/ui/SpotlightCard';
@@ -170,6 +171,49 @@ export function LandingPage({ locale }: { locale: Locale }) {
         .to('.hero-copy', { y: 0, opacity: 1, duration: 0.55 }, '-=0.45')
         .to('.hero-actions', { y: 0, opacity: 1, duration: 0.5 }, '-=0.3')
         .to('.hero-area', { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, clearProps: 'transform' }, '-=0.25');
+
+      gsap.from('.service-card', {
+        y: 34,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.13,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '#servicios', start: 'top 70%' },
+      });
+
+      gsap.utils.toArray<SVGPathElement>('.service-icon-path').forEach((path) => {
+        const length = path.getTotalLength();
+        gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
+        gsap.to(path, {
+          strokeDashoffset: 0,
+          duration: 0.9,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: path.closest('.service-card'), start: 'top 78%' },
+        });
+      });
+
+      gsap.from('.reason-item', {
+        x: -34,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.14,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '#como-trabajo', start: 'top 70%' },
+      });
+
+      gsap.utils.toArray<HTMLElement>('.count-number').forEach((number) => {
+        const value = Number(number.dataset.value || '0');
+        const counter = { value: 0 };
+        gsap.to(counter, {
+          value,
+          duration: 1.1,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: number, start: 'top 82%' },
+          onUpdate: () => {
+            number.textContent = String(Math.round(counter.value)).padStart(2, '0');
+          },
+        });
+      });
 
       gsap.from('.xp-role, .xp-area, .edu-block', {
         y: 24,
@@ -358,13 +402,13 @@ export function LandingPage({ locale }: { locale: Locale }) {
               </p>
 
               <div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <Link href="#trabajos" className="btn-primary">
+                <Link href="#contacto" className="btn-primary">
+                  {dict.hero.ctaContact}
+                  <ArrowRight size={18} />
+                </Link>
+                <Link href="#trabajos" className="btn-secondary">
                   {dict.hero.ctaWork}
                   <ArrowDown size={18} />
-                </Link>
-                <Link href={contact.github} className="btn-secondary" target="_blank" rel="noopener noreferrer">
-                  <GitHubIcon size={18} />
-                  {dict.hero.ctaGithub}
                 </Link>
                 <Link href={contact.linkedin} className="btn-secondary" target="_blank" rel="noopener noreferrer">
                   <LinkedInIcon size={18} />
@@ -418,6 +462,16 @@ export function LandingPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <section id="servicios" className="bg-bg-secondary py-24 md:py-32">
+        <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
+          <div className="section-heading max-w-3xl">
+            <p className="section-label">{dict.services.label}</p>
+            <SectionTitle text={dict.services.heading} />
+          </div>
+          <ServicesGrid services={dict.services} />
+        </div>
+      </section>
+
       <section id="trabajos" className="bg-bg-primary py-24 md:py-32">
         <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
           <div className="section-heading flex flex-wrap items-end justify-between gap-6">
@@ -452,6 +506,80 @@ export function LandingPage({ locale }: { locale: Locale }) {
               {sites.map((site) => (
                 <SiteCard site={site} cursorLabel={dict.work.cursorLabel} key={site.name} />
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="como-trabajo" className="bg-bg-secondary py-24 md:py-32">
+        <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
+          <div className="section-heading max-w-3xl">
+            <p className="section-label">{dict.reasons.label}</p>
+            <SectionTitle text={dict.reasons.heading} />
+          </div>
+          <ReasonsGrid reasons={dict.reasons} />
+        </div>
+      </section>
+
+      <section id="sobre-mi" className="bg-bg-primary py-24 md:py-32">
+        <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
+          <div className="section-heading max-w-3xl">
+            <p className="section-label">{dict.about.label}</p>
+            <SectionTitle text={dict.about.heading} />
+          </div>
+
+          <div className="mt-14 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+            <div className="about-block">
+              <p className="max-w-2xl text-[17px] leading-[1.75] text-text-secondary md:text-lg">{dict.about.intro}</p>
+              <p className="mt-5 max-w-2xl text-[17px] leading-[1.75] text-text-secondary md:text-lg">{dict.about.body}</p>
+
+              <ul className="mt-9 grid gap-3">
+                {dict.about.facts.map((fact) => {
+                  const Icon = fact.icon;
+                  return (
+                    <li className="about-fact" key={fact.label}>
+                      <span className="about-fact-icon">
+                        <Icon size={18} />
+                      </span>
+                      {fact.label}
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Link href={contact.linkedin} className="btn-primary" target="_blank" rel="noopener noreferrer">
+                  <LinkedInIcon size={18} />
+                  LinkedIn
+                </Link>
+                <Link href={contact.github} className="btn-secondary" target="_blank" rel="noopener noreferrer">
+                  <GitHubIcon size={18} />
+                  GitHub
+                </Link>
+              </div>
+            </div>
+
+            <div className="about-block">
+              <p className="section-label">{dict.about.stackLabel}</p>
+              <div className="stack-grid mt-5 grid gap-3">
+                {dict.stackLevels.map((level) => (
+                  <div className="stack-group" key={level.title}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="font-display text-sm font-semibold uppercase tracking-[0.04em] text-text-primary">
+                        {level.title}
+                      </h3>
+                      <span className="stack-level-note">{level.note}</span>
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {level.items.map((item) => (
+                        <span className="stack-chip" key={item}>
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -531,70 +659,6 @@ export function LandingPage({ locale }: { locale: Locale }) {
                       <p className="mt-0.5 text-[14px] text-text-secondary">{row.place}</p>
                     </div>
                     {row.period ? <span className="font-mono text-[11.5px] text-text-muted">{row.period}</span> : null}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="sobre-mi" className="bg-bg-primary py-24 md:py-32">
-        <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
-          <div className="section-heading max-w-3xl">
-            <p className="section-label">{dict.about.label}</p>
-            <SectionTitle text={dict.about.heading} />
-          </div>
-
-          <div className="mt-14 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <div className="about-block">
-              <p className="max-w-2xl text-[17px] leading-[1.75] text-text-secondary md:text-lg">{dict.about.intro}</p>
-              <p className="mt-5 max-w-2xl text-[17px] leading-[1.75] text-text-secondary md:text-lg">{dict.about.body}</p>
-
-              <ul className="mt-9 grid gap-3">
-                {dict.about.facts.map((fact) => {
-                  const Icon = fact.icon;
-                  return (
-                    <li className="about-fact" key={fact.label}>
-                      <span className="about-fact-icon">
-                        <Icon size={18} />
-                      </span>
-                      {fact.label}
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Link href={contact.linkedin} className="btn-primary" target="_blank" rel="noopener noreferrer">
-                  <LinkedInIcon size={18} />
-                  LinkedIn
-                </Link>
-                <Link href={contact.github} className="btn-secondary" target="_blank" rel="noopener noreferrer">
-                  <GitHubIcon size={18} />
-                  GitHub
-                </Link>
-              </div>
-            </div>
-
-            <div className="about-block">
-              <p className="section-label">{dict.about.stackLabel}</p>
-              <div className="stack-grid mt-5 grid gap-3">
-                {dict.stackLevels.map((level) => (
-                  <div className="stack-group" key={level.title}>
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <h3 className="font-display text-sm font-semibold uppercase tracking-[0.04em] text-text-primary">
-                        {level.title}
-                      </h3>
-                      <span className="stack-level-note">{level.note}</span>
-                    </div>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {level.items.map((item) => (
-                        <span className="stack-chip" key={item}>
-                          {item}
-                        </span>
-                      ))}
-                    </div>
                   </div>
                 ))}
               </div>

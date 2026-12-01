@@ -2,17 +2,17 @@ import type { Metadata } from 'next';
 import { LandingPage } from '@/components/LandingPage';
 
 export const metadata: Metadata = {
-  title: 'Sebastián Viglione — Backend Developer | Montevideo',
+  title: 'Sebastián Viglione — Custom software for companies | Montevideo',
   description:
-    'Backend developer in Montevideo. I build management systems for real operations: stock, costing, purchasing, quoting and integrations, with PostgreSQL, TypeScript and Node.js.',
+    'Quoting, stock and production systems, automation and websites for companies that want to put their operation in order. Two systems in production at a construction and window fabrication company.',
   alternates: {
     canonical: '/en',
     languages: { es: '/', en: '/en' },
   },
   openGraph: {
-    title: 'Sebastián Viglione — Backend Developer | Montevideo',
+    title: 'Sebastián Viglione — Custom software for companies | Montevideo',
     description:
-      'Management systems for real operations: stock, costing, purchasing, quoting and integrations. In charge of the systems at Grupo CPS, built end to end.',
+      'Software that puts your operation in order: quoting, stock and production. Two systems in production, built end to end.',
     url: 'https://sebaviglione.com/en',
     siteName: 'sebaviglione.com',
     locale: 'en_US',
@@ -22,14 +22,14 @@ export const metadata: Metadata = {
         url: '/assets/og/home-en.png',
         width: 1200,
         height: 630,
-        alt: 'Sebastián Viglione, backend developer in Montevideo',
+        alt: 'Sebastián Viglione, custom software for companies',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sebastián Viglione — Backend Developer | Montevideo',
-    description: 'Management systems for real operations: stock, costing, purchasing, quoting and integrations.',
+    title: 'Sebastián Viglione — Custom software for companies | Montevideo',
+    description: 'Quoting, stock and production systems for companies.',
     images: ['/assets/og/home-en.png'],
   },
 };

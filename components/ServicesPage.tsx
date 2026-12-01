@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { motion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -10,6 +9,7 @@ import Lenis from 'lenis';
 import { ArrowLeft, ArrowRight, Languages, Mail } from 'lucide-react';
 import { BackgroundGrid } from '@/components/BackgroundGrid';
 import { SiteCard } from '@/components/SiteCard';
+import { ReasonsGrid, ServicesGrid } from '@/components/ServiceSections';
 import { CustomCursor } from '@/components/CustomCursor';
 import { contact } from '@/lib/site';
 import { getDictionary, localizedHref, type Locale } from '@/lib/content';
@@ -18,8 +18,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
  * Página comercial (/servicios): servicios, forma de trabajo con clientes y
- * sitios institucionales. Accesible por URL directa; no se enlaza desde la
- * navegación de la home, que es la página de candidato.
+ * sitios institucionales. Es la versión corta de la portada, para mandar por enlace.
  */
 export function ServicesPage({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -182,32 +181,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
             </h2>
           </div>
 
-          <div className="mt-14 grid gap-4 md:grid-cols-2">
-            {dict.services.items.map((service) => {
-              const Icon = service.icon;
-              return (
-                <motion.article
-                  className="service-card group relative min-h-[260px] overflow-hidden rounded-md border border-border bg-bg-card p-7 transition-colors duration-300"
-                  key={service.title}
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.22 }}
-                >
-                  <div className="absolute inset-y-0 left-0 w-1 scale-y-0 bg-accent transition-transform duration-300 group-hover:scale-y-100" />
-                  <div className="mb-9 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-bg-secondary text-accent transition-transform duration-300 group-hover:rotate-[5deg] group-hover:scale-110">
-                    <Icon size={24} />
-                    <svg className="absolute h-12 w-12" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                      <path className="service-icon-path" d="M24 5 L43 24 L24 43 L5 24 Z" stroke="currentColor" strokeWidth="1.4" />
-                    </svg>
-                  </div>
-                  <h3 className="font-display text-2xl font-semibold text-text-primary">{service.title}</h3>
-                  <p className="mt-4 max-w-xl text-[17px] leading-[1.7] text-text-secondary">{service.text}</p>
-                  <Link href="#contacto" className="tap-target mt-7 inline-flex items-center gap-2 text-sm font-semibold text-accent">
-                    {dict.services.more} <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" size={17} />
-                  </Link>
-                </motion.article>
-              );
-            })}
-          </div>
+          <ServicesGrid services={dict.services} />
         </div>
       </section>
 
@@ -220,23 +194,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
             </h2>
           </div>
 
-          <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {dict.reasons.items.map((reason) => {
-              const Icon = reason.icon;
-              return (
-                <div className="reason-item" key={reason.title}>
-                  <div className="flex items-center justify-between border-b border-border pb-5">
-                    <span className="count-number font-display text-5xl font-semibold text-accent" data-value={reason.number}>
-                      {String(reason.number).padStart(2, '0')}
-                    </span>
-                    <Icon className="text-text-muted" size={25} />
-                  </div>
-                  <h3 className="mt-7 font-display text-2xl font-semibold text-text-primary">{reason.title}</h3>
-                  <p className="mt-4 text-[17px] leading-[1.7] text-text-secondary">{reason.text}</p>
-                </div>
-              );
-            })}
-          </div>
+          <ReasonsGrid reasons={dict.reasons} />
         </div>
       </section>
 

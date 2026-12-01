@@ -2,6 +2,7 @@ import {
   Bot,
   Briefcase,
   BriefcaseBusiness,
+  Calculator,
   Clock3,
   CodeXml,
   Globe,
@@ -14,6 +15,7 @@ import {
   Server,
   UserRound,
   WalletCards,
+  Warehouse,
   Wrench,
 } from 'lucide-react';
 import { arceMedia } from './site';
@@ -132,12 +134,13 @@ export type CaseStudySlug = 'cotizador' | 'stock' | 'arce';
 const es = {
   nav: {
     items: [
+      { label: 'Servicios', href: '#servicios' },
       { label: 'Proyectos', href: '#trabajos' },
-      { label: 'Experiencia', href: '#experiencia' },
       { label: 'Sobre mí', href: '#sobre-mi' },
+      { label: 'Experiencia', href: '#experiencia' },
     ],
-    cta: 'Contacto',
-    status: 'abierto a posiciones',
+    cta: 'Hablemos',
+    status: 'disponible',
     timeSr: 'hora local en Montevideo, Uruguay',
     menuOpen: 'Abrir menú',
     menuClose: 'Cerrar menú',
@@ -146,32 +149,32 @@ const es = {
   },
 
   hero: {
-    status: 'abierto a posiciones de desarrollo · montevideo, uy',
+    status: 'disponible para proyectos · montevideo, uy',
     title: {
-      sr: 'Desarrollador backend. A cargo de los sistemas de Grupo CPS.',
-      l1: 'Desarrollador backend.',
-      l2: 'A cargo de los sistemas',
-      l3pre: 'de',
-      highlight: 'Grupo CPS.',
+      sr: 'Hago software que ordena tu operación.',
+      l1: 'Hago software',
+      l2: 'que ordena',
+      l3pre: 'tu',
+      highlight: 'operación.',
     },
-    copy: 'Soy el único responsable de sistemas de una empresa de construcción y aberturas. Diseño, construyo y opero el software que la empresa usa todos los días, como el cotizador y el sistema de stock, conectado a sus tableros de Monday.',
+    copy: 'Sistemas de presupuestos, stock y producción para empresas que hoy trabajan con planillas y mensajes. Dos ya están en producción en una empresa de construcción y aberturas.',
+    ctaContact: 'Hablemos',
     ctaWork: 'Ver proyectos',
-    ctaGithub: 'GitHub',
     ctaLinkedin: 'LinkedIn',
     portraitAlt: 'Sebastián Viglione',
     portraitName: 'Sebastián Viglione',
-    portraitRole: 'líder de desarrollo y sistemas · grupo cps',
-    areasLabel: 'Qué tengo a cargo',
+    portraitRole: 'software a medida',
+    areasLabel: 'En producción hoy',
     areas: [
-      { title: 'Desarrollo de software', tag: 'principal', text: 'Sistemas propios en producción, conectados a Monday.', icon: CodeXml },
-      { title: 'Infraestructura', tag: '', text: 'Servidor de la empresa, deploys automáticos y backups diarios.', icon: Server },
-      { title: 'Soporte IT', tag: 'secundario', text: 'Computadoras, equipos y usuarios de la oficina.', icon: Wrench },
+      { title: 'Cotizador de aberturas', tag: '', text: 'El cliente arma su pedido y ve el precio; el pedido llega solo a la fábrica.', icon: Calculator },
+      { title: 'Stock y depósitos', tag: '', text: 'Compras, transferencias y herramientas por número de serie, sobre el inventario real.', icon: Warehouse },
+      { title: 'Sitios web', tag: '', text: 'Cinco sitios en línea, para clientes de Uruguay y de Estados Unidos.', icon: Globe },
     ],
   },
 
   about: {
     label: 'sobre mí',
-    heading: 'De la UTU a liderar los sistemas de una empresa.',
+    heading: 'Autodidacta desde los 12. Hoy construyo software en producción.',
     intro:
       'Hice el Bachillerato Tecnológico en Informática en la UTU y hoy estudio Ingeniería en Sistemas en la Universidad de Montevideo, en paralelo con el trabajo. Entré a Grupo CPS en diciembre de 2024 y hoy tengo a cargo toda el área de sistemas.',
     body:
@@ -390,11 +393,11 @@ const es = {
   contact: {
     label: 'contacto',
     title: {
-      sr: '¿Hablamos?',
-      l1: '¿Hablamos?',
-      l2: '',
+      sr: '¿Tenés un proyecto en mente?',
+      l1: '¿Tenés un proyecto',
+      l2: 'en mente?',
     },
-    copy: 'Si querés hablar de una posición o preguntarme por alguno de estos proyectos, escribime. Respondo por mail o LinkedIn.',
+    copy: 'Contame qué necesitás. Sin compromisos, sin tecnicismos. Si puedo ayudarte, te lo digo. Si no, también. Y si buscás sumar a alguien a tu equipo, escribime igual.',
     mail: 'Mail',
     social: 'También en:',
     formName: 'Tu nombre',
@@ -409,7 +412,7 @@ const es = {
     tagline: 'hecho por mí, obviamente.',
   },
 
-  // Contenido comercial: vive en /servicios, sin enlace desde la home.
+  // Contenido comercial: se usa en la portada y en /servicios.
   services: {
     label: 'qué puedo hacer por tu empresa',
     heading: 'Soluciones a medida, sin vueltas.',
@@ -918,12 +921,13 @@ const es = {
 const en: typeof es = {
   nav: {
     items: [
+      { label: 'Services', href: '#servicios' },
       { label: 'Projects', href: '#trabajos' },
-      { label: 'Experience', href: '#experiencia' },
       { label: 'About', href: '#sobre-mi' },
+      { label: 'Experience', href: '#experiencia' },
     ],
-    cta: 'Contact',
-    status: 'open to roles',
+    cta: 'Let’s talk',
+    status: 'available',
     timeSr: 'local time in Montevideo, Uruguay',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
@@ -932,32 +936,32 @@ const en: typeof es = {
   },
 
   hero: {
-    status: 'open to developer roles · montevideo, uy',
+    status: 'available for projects · montevideo, uy',
     title: {
-      sr: 'Backend developer. In charge of the systems at Grupo CPS.',
-      l1: 'Backend developer.',
-      l2: 'In charge of the systems',
-      l3pre: 'at',
-      highlight: 'Grupo CPS.',
+      sr: 'I build software that puts your operation in order.',
+      l1: 'I build software',
+      l2: 'that puts your',
+      l3pre: 'operation',
+      highlight: 'in order.',
     },
-    copy: 'I am the sole person in charge of systems at a construction and aluminum window and door company. I design, build and run the software the company uses every day, like the quoting platform and the stock system, connected to its Monday boards.',
+    copy: 'Quoting, stock and production systems for companies that run on spreadsheets and messages today. Two are already in production at a construction and window fabrication company.',
+    ctaContact: 'Let’s talk',
     ctaWork: 'View projects',
-    ctaGithub: 'GitHub',
     ctaLinkedin: 'LinkedIn',
     portraitAlt: 'Sebastián Viglione',
     portraitName: 'Sebastián Viglione',
-    portraitRole: 'software & systems lead · grupo cps',
-    areasLabel: 'What I am in charge of',
+    portraitRole: 'custom software',
+    areasLabel: 'In production today',
     areas: [
-      { title: 'Software development', tag: 'main focus', text: 'Systems of my own in production, connected to Monday.', icon: CodeXml },
-      { title: 'Infrastructure', tag: '', text: 'The company server, automatic deploys and daily backups.', icon: Server },
-      { title: 'IT support', tag: 'secondary', text: 'Office computers, equipment and users.', icon: Wrench },
+      { title: 'Window and door quoting', tag: '', text: 'The customer builds the order and sees the price; the order reaches the factory on its own.', icon: Calculator },
+      { title: 'Stock and warehouses', tag: '', text: 'Purchases, transfers and serial-numbered tools, on the real inventory.', icon: Warehouse },
+      { title: 'Websites', tag: '', text: 'Five sites live, for clients in Uruguay and the United States.', icon: Globe },
     ],
   },
 
   about: {
     label: 'about me',
-    heading: 'From a technical high school to leading a company’s systems.',
+    heading: 'Self-taught since I was 12. Today I build software that runs in production.',
     intro:
       'I did the Technological Baccalaureate in Informatics at UTU and I am now studying Systems Engineering at Universidad de Montevideo, alongside work. I joined Grupo CPS in December 2024 and today I am in charge of the whole systems area.',
     body:
@@ -1176,11 +1180,11 @@ const en: typeof es = {
   contact: {
     label: 'contact',
     title: {
-      sr: 'Get in touch.',
-      l1: 'Get in touch.',
-      l2: '',
+      sr: 'Got a project in mind?',
+      l1: 'Got a project',
+      l2: 'in mind?',
     },
-    copy: 'If you want to talk about a role or ask about any of these projects, write to me. I reply by email or LinkedIn.',
+    copy: 'Tell me what you need. No commitments, no jargon. If I can help, I will tell you. If I cannot, I will tell you that too. And if you are hiring for your team, write to me as well.',
     mail: 'Mail',
     social: 'Also on:',
     formName: 'Your name',
