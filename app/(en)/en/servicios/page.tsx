@@ -4,7 +4,7 @@ import { ServicesPage } from '@/components/ServicesPage';
 export const metadata: Metadata = {
   title: 'Custom software for companies | Sebastián Viglione',
   description:
-    'Websites, management software, automation and applied AI for companies that want to organize their operations. Direct contact, no agencies in between.',
+    'Quoting, stock and production systems, automation, applied AI and websites for companies that want to organize their operations. Direct contact, no agencies in between.',
   alternates: {
     canonical: '/en/servicios',
     languages: { es: '/servicios', en: '/en/servicios' },
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Custom software for companies | Sebastián Viglione',
     description:
-      'Websites, management software, automation and applied AI for companies that want to organize their operations.',
+      'Quoting, stock and production systems, automation, applied AI and websites for companies that want to organize their operations.',
     url: 'https://sebaviglione.com/en/servicios',
     siteName: 'sebaviglione.com',
     locale: 'en_US',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Custom software for companies | Sebastián Viglione',
-    description: 'Websites, management software, automation and applied AI for companies.',
+    description: 'Quoting, stock and production systems, automation, applied AI and websites for companies.',
     images: ['/assets/og/servicios-en.png'],
   },
 };

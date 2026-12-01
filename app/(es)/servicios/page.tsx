@@ -4,7 +4,7 @@ import { ServicesPage } from '@/components/ServicesPage';
 export const metadata: Metadata = {
   title: 'Software a medida para empresas | Sebastián Viglione',
   description:
-    'Sitios web, sistemas de gestión, automatización e IA aplicada para empresas que quieren ordenar su operación. Trato directo, sin agencias en el medio.',
+    'Sistemas de presupuestos, stock y producción, automatización, IA aplicada y sitios web para empresas que quieren ordenar su operación. Trato directo, sin agencias en el medio.',
   alternates: {
     canonical: '/servicios',
     languages: { es: '/servicios', en: '/en/servicios' },
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Software a medida para empresas | Sebastián Viglione',
     description:
-      'Sitios web, sistemas de gestión, automatización e IA aplicada para empresas que quieren ordenar su operación.',
+      'Sistemas de presupuestos, stock y producción, automatización, IA aplicada y sitios web para empresas que quieren ordenar su operación.',
     url: 'https://sebaviglione.com/servicios',
     siteName: 'sebaviglione.com',
     locale: 'es_UY',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Software a medida para empresas | Sebastián Viglione',
-    description: 'Sitios web, sistemas de gestión, automatización e IA aplicada para empresas.',
+    description: 'Sistemas de presupuestos, stock y producción, automatización, IA aplicada y sitios web para empresas.',
     images: ['/assets/og/servicios-es.png'],
   },
 };

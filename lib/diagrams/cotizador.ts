@@ -678,9 +678,9 @@ const es: ProjectText = {
 
 const en: ProjectText = {
   header: {
-    kicker: 'case study · aluminum joinery quoter',
+    kicker: 'case study · window and door quoting platform',
     title: 'The system, in a diagram you can move around.',
-    intro: 'Five views of the quoter: the full circuit, what the client does, how the price is calculated, what the technician loads and how the order reaches the factory. Every box can be dragged; every view has a step-by-step walkthrough.',
+    intro: 'Five views of the quoting platform: the full circuit, what the client does, how the price is calculated, what the technician loads and how the order reaches the factory. Every box can be dragged; every view has a step-by-step walkthrough.',
     footNote: 'The diagram describes how the system works, not client data or prices. The project’s code is private.',
   },
   typeNames: {
@@ -706,7 +706,7 @@ const en: ProjectText = {
     intro:
         'Two flows that meet at the database: the client’s, which enters through the web and ends at the factory, and the technician’s, who loads recipes and prices so the engine can calculate.',
       script: [
-        'It is a web quoter for aluminum-and-glass joinery, built for Grupo CPS. The client comes in, builds the window and gets a price; nobody has to attend them.',
+        'It is a web quoting platform for aluminum windows and doors, built for Grupo CPS. The client comes in, builds the window and gets a price; nobody has to attend them.',
         'They build the window step by step: aluminum line, window type, dimensions, glass, color and accessories. They can group several in a cart and send everything as one order.',
         'The price does not come from a per-square-meter table. The engine breaks the window down the way the factory would: profiles with their cuts, glass, hardware and shop hours, using the recipe for that line and window type. Then it adds margin and VAT.',
         'Everything the engine uses is loaded by the technician in an internal panel: profiles and prices per color, accessories, hours, and which WinMaker product applies. If a combination is missing something, the web shows “Coming soon” instead of a made-up price.',
@@ -725,8 +725,8 @@ const en: ProjectText = {
         },
         web: {
           label: 'Public web',
-          sub: 'quoter · glass only · cart · my orders · 2D and 3D drawing',
-          desc: 'The visible face: the five-step configurator, the glass-only quoter, the cart and order tracking.',
+          sub: 'quoting · glass only · cart · my orders · 2D and 3D drawing',
+          desc: 'The visible face: the five-step configurator, the glass-only quoting tool, the cart and order tracking.',
           bullets: [
             'Shows only what the traffic light marks green; the rest appears as “Coming soon”.',
             'Draws the window in 2D and 3D while it is configured.',
@@ -859,7 +859,7 @@ const en: ProjectText = {
         vidrios: {
           label: 'Glass only',
           sub: 'loose panes by size, with services per m²',
-          desc: 'A separate quoter for loose glass: monolithic, standard laminated or IGU, with services (polishing, tempering…). It produces its own quote.',
+          desc: 'A separate quoting tool for loose glass: monolithic, standard laminated or IGU, with services (polishing, tempering…). It produces its own quote.',
         },
         revendedor: {
           label: 'Reseller',
@@ -1006,7 +1006,7 @@ const en: ProjectText = {
         c2: { label: 'Accessories and hardware', sub: 'by category, with cost and usage', desc: 'Accessory catalog (gaskets, brush seals, corner cleats, locks, rollers…) with cost and the usage rule in each recipe.' },
         c3: { label: 'IGU spacers · insect screens', sub: 'spacer per meter · mesh per roll', desc: 'IGU spacers per linear meter and insect-mesh rolls with width and price, to quote the mesh with optimal orientation.' },
         c4: { label: 'Labor', sub: 'stations and hours: own, per line or per window type', desc: 'Hours per shop station. Loaded per recipe or as globals per line or window type; the traffic light requires some.' },
-        c5: { label: 'Glass and services', sub: 'price per m² · standard laminates · services', desc: 'Glass list with price per m² and currency, and services (polishing, tempering…) with sub-options. They go straight to the quoter.' },
+        c5: { label: 'Glass and services', sub: 'price per m² · standard laminates · services', desc: 'Glass list with price per m² and currency, and services (polishing, tempering…) with sub-options. They go straight to the quoting platform.' },
         receta: {
           label: 'Recipe = line × window type',
           sub: '• profiles with cuts (length, quantity) • accessories and hardware per sash or pane • hours per station • variants by tracks, sashes and divisions • alternatives and defaults',
@@ -1033,7 +1033,7 @@ const en: ProjectText = {
         pedidos: { label: 'Orders', sub: 'detail, breakdown, status, .PTO', desc: 'What comes in from the web, with client, site, breakdown with internal costs, status changes and .PTO download.' },
       },
       edges: {
-        'c5>web': 'options straight to the quoter',
+        'c5>web': 'options straight to the quoting platform',
         'k1>receta': 'define the combos',
         'receta>pw': 'points to its product',
         'k4>web': 'margin and VAT',
@@ -1045,7 +1045,7 @@ const en: ProjectText = {
         'The technician loads catalogs once (profiles priced per color, accessories, spacers, hours) and builds each combo’s recipe with them.',
         'Lines and window types define which combos exist; colors, what price each profile gets.',
         'The recipe and the WinMaker product feed the traffic light: green only if every profile has a price, there is labor and the factory has the product.',
-        'Only green reaches the web; the rest shows “Coming soon”. Glass and services go straight to the quoter. Incoming orders are handled from the same panel.',
+        'Only green reaches the web; the rest shows “Coming soon”. Glass and services go straight to the quoting platform. Incoming orders are handled from the same panel.',
       ],
     },
     fabrica: {

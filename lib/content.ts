@@ -416,11 +416,6 @@ const es = {
     more: 'Más info',
     items: [
       {
-        title: 'Desarrollo web',
-        text: 'Tu primer punto de contacto con clientes. Que cuando alguien te googlee, encuentre algo que genere confianza y sepa cómo hablarte.',
-        icon: MonitorSmartphone,
-      },
-      {
         title: 'Software de gestión',
         text: 'Cuando la operación queda repartida entre mensajes, planillas y tareas manuales, armamos un sistema que ponga todo en su lugar.',
         icon: BriefcaseBusiness,
@@ -434,6 +429,11 @@ const es = {
         title: 'IA aplicada',
         text: 'IA cuando suma de verdad: para responder consultas, ordenar información o revisar datos internos sin venderte una caja negra.',
         icon: Bot,
+      },
+      {
+        title: 'Desarrollo web',
+        text: 'Tu primer punto de contacto con clientes. Que cuando alguien te googlee, encuentre algo que genere confianza y sepa cómo hablarte.',
+        icon: MonitorSmartphone,
       },
     ],
   },
@@ -475,7 +475,7 @@ const es = {
     kicker: 'servicios',
     heading: 'Software a medida para empresas.',
     intro:
-      'Sitios web, sistemas de gestión, automatización e IA aplicada para empresas que quieren ordenar su operación. Del sitio web al sistema interno que ahorra horas de trabajo manual, sin equipos grandes ni procesos eternos.',
+      'Sistemas de presupuestos, stock y producción, automatización, IA aplicada y sitios web para empresas que quieren ordenar su operación. Del sistema interno que ahorra horas de trabajo manual al sitio web, sin equipos grandes ni procesos eternos.',
     systemsLabel: 'sistemas que construí',
     systemsHeading: 'Lo que ya construí.',
     systemsCta: 'Ver case study',
@@ -499,7 +499,7 @@ const es = {
     yearLabel: 'Año',
     clientLabel: 'Cliente',
     client: 'Grupo CPS, industria de aberturas (aluminio + vidrio)',
-    code: { label: 'Código', note: 'Privado · propiedad de Grupo CPS' },
+    code: { label: 'Código', note: 'Privado · en producción en Grupo CPS' },
     stack: ['Next.js 16', 'React', 'TypeScript', 'TailwindCSS 4', 'Three.js', 'PostgreSQL', 'Supabase self-hosted', 'Expo / React Native', 'Jest'],
     tagline: 'Un cotizador de aberturas que da precios creíbles, no números inventados.',
     summary:
@@ -940,7 +940,7 @@ const en: typeof es = {
       l3pre: 'at',
       highlight: 'Grupo CPS.',
     },
-    copy: 'I am the sole person in charge of systems at a construction and aluminum joinery company. I design, build and run the software the company uses every day, like the quoter and the stock system, connected to its Monday boards.',
+    copy: 'I am the sole person in charge of systems at a construction and aluminum window and door company. I design, build and run the software the company uses every day, like the quoting platform and the stock system, connected to its Monday boards.',
     ctaWork: 'View projects',
     ctaGithub: 'GitHub',
     ctaLinkedin: 'LinkedIn',
@@ -989,11 +989,11 @@ const en: typeof es = {
         icon: CodeXml,
         bullets: [
           'I design, build and maintain the internal systems end to end: data model, business rules, API, interface and deploy.',
-          'The quoter and the stock system are in production, used by clients, sales, logistics, construction sites and management. Arce, which analyzes state purchases, is in a new stage.',
+          'The quoting platform and the stock system are in production, used by clients, sales, logistics, construction sites and management. Arce, which analyzes government purchasing, is in a new stage.',
           'I connect them to the company’s Monday boards so production and tasks move forward without entering data twice.',
         ],
         links: [
-          { label: 'Quoter', href: '/cotizador' },
+          { label: 'Quoting', href: '/cotizador' },
           { label: 'Depósitos', href: '/stock' },
           { label: 'Arce', href: '/arce' },
         ],
@@ -1063,10 +1063,10 @@ const en: typeof es = {
     summaryLabels: { problem: 'problem', decision: 'decision', result: 'result' },
     tools: [
       {
-        name: 'Aluminum Joinery Quoter',
+        name: 'Window & Door Quoting Platform',
         domain: 'Case study',
         url: '/cotizador',
-        description: 'A B2B web app where the client builds their order of aluminum-and-glass joinery and gets a credible price. The core is a pricing engine calibrated by reverse engineering 2,641 real factory recipes.',
+        description: 'A B2B web app where the client builds their order of aluminum windows and doors and gets a credible price. The core is a pricing engine calibrated by reverse engineering 2,641 real factory recipes.',
         label: 'COTIZADOR',
         kind: 'Pricing engine · Full-stack',
         year: '2026',
@@ -1201,11 +1201,6 @@ const en: typeof es = {
     more: 'Learn more',
     items: [
       {
-        title: 'Web development',
-        text: 'Your first point of contact with clients. So when someone googles you, they find something that builds trust and shows them how to reach you.',
-        icon: MonitorSmartphone,
-      },
-      {
         title: 'Management software',
         text: 'When your operation is scattered across messages, spreadsheets and manual tasks, we build a system that puts everything in its place.',
         icon: BriefcaseBusiness,
@@ -1219,6 +1214,11 @@ const en: typeof es = {
         title: 'Applied AI',
         text: 'AI when it really adds value: to answer queries, organize information or review internal data without selling you a black box.',
         icon: Bot,
+      },
+      {
+        title: 'Web development',
+        text: 'Your first point of contact with clients. So when someone googles you, they find something that builds trust and shows them how to reach you.',
+        icon: MonitorSmartphone,
       },
     ],
   },
@@ -1260,7 +1260,7 @@ const en: typeof es = {
     kicker: 'services',
     heading: 'Custom software for companies.',
     intro:
-      'Websites, management software, automation and applied AI for companies that want to organize their operations. From the website to the internal system that saves hours of manual work, with no big teams and no endless processes.',
+      'Quoting, stock and production systems, automation, applied AI and websites for companies that want to organize their operations. From the internal system that saves hours of manual work to the website, with no big teams and no endless processes.',
     systemsLabel: 'systems I built',
     systemsHeading: 'What I have already built.',
     systemsCta: 'View case study',
@@ -1273,7 +1273,7 @@ const en: typeof es = {
   },
 
   cotizador: {
-    title: 'Aluminum Joinery Quoter',
+    title: 'Window & Door Quoting Platform',
     back: 'Back',
     backFull: 'Back to projects',
     caseLabel: 'case study',
@@ -1283,17 +1283,17 @@ const en: typeof es = {
     role: 'Sole developer: product, pricing engine, backend, database, security and mobile app',
     yearLabel: 'Year',
     clientLabel: 'Client',
-    client: 'Grupo CPS, aluminum-and-glass joinery industry',
-    code: { label: 'Code', note: 'Private · owned by Grupo CPS' },
+    client: 'Grupo CPS, aluminum window and door manufacturing',
+    code: { label: 'Code', note: 'Private · in production at Grupo CPS' },
     stack: ['Next.js 16', 'React', 'TypeScript', 'TailwindCSS 4', 'Three.js', 'PostgreSQL', 'Supabase self-hosted', 'Expo / React Native', 'Jest'],
-    tagline: 'An aluminum joinery quoter that gives credible prices, not made-up numbers.',
+    tagline: 'A quoting platform for aluminum windows and doors that gives credible prices, not made-up numbers.',
     summary:
       'A web app, and now a mobile app too, where the client builds their order of aluminum-and-glass windows and gets a price. The challenge was not the screen, but getting the price right: what looked like a simple formula actually depended on how much aluminum and glass each window really uses. To get it right, I studied the 2,641 real recipes from the factory software, pulled out the numbers that drive the cost, and then validated it with test orders the factory itself priced in that software.',
     metricValue: '2.44× → ~1%',
     metricText: 'How much the error in calculating the aluminum dropped, compared to the factory system. I did not fix it with a hand-tuned fudge factor, but by understanding where the difference came from.',
     problemLabel: '01 · business problem',
     problem: [
-      'Grupo CPS manufactures aluminum-and-glass joinery. Quoting each order by hand is slow and depends on technical staff: every client inquiry took up someone’s time at the factory before anyone even knew whether the order was serious.',
+      'Grupo CPS manufactures aluminum windows and doors. Quoting each order by hand is slow and depends on technical staff: every client inquiry took up someone’s time at the factory before anyone even knew whether the order was serious.',
       'They wanted a simple web app where the client signs up, builds a cart with their windows, sends the order and tracks it. The problem was in the word “simple”: the price of a window does not come from multiplying area by a price per square meter. It depends on how much aluminum profile each window type uses (frame, sash, glazing bead, transoms), on the real glass measurement, on hardware, labor, margin and VAT.',
       'The company already calculated all of this precisely in its factory software, WinMaker, which stores one “recipe” per window type: 2,641 files in a closed format, impossible to use directly on a website. My first simple calculation counted 2.44× less aluminum than the window actually uses.',
     ],
@@ -1333,7 +1333,7 @@ const en: typeof es = {
     discardedHeading: 'What I ruled out along the way.',
     discarded: [
       { title: 'Area × price per m² formula', text: 'Fast, but it counted 2.44× less aluminum than real. A hand-tuned correction factor would have hidden the error instead of fixing it.' },
-      { title: 'Porting all of WinMaker to the web', text: 'Precise, but unfeasible: 2,641 recipes in a closed format and a full manufacturing engine, for what had to be an entry-level quoter.' },
+      { title: 'Porting all of WinMaker to the web', text: 'Precise, but unfeasible: 2,641 recipes in a closed format and a full manufacturing engine, for what had to be an entry-level quoting tool.' },
       { title: 'Summary links with sequential IDs', text: 'They allowed enumerating other people’s orders by changing a number. Replaced with UUID tokens impossible to guess.' },
       { title: 'Calculating with costs in the browser', text: 'It would have exposed costs and margins to anyone opening the dev tools. The calculation with costs runs on the server; the mobile app quotes offline, but only with sale prices.' },
     ],
@@ -1348,7 +1348,7 @@ const en: typeof es = {
       { title: 'Offline mobile app (in development)', text: 'An app that uses the same pricing engine as the web and quotes with no signal, using downloaded sale prices. Orders wait in a queue and send themselves when the connection comes back.' },
     ],
     solutionNote:
-      'The quoter does not replace WinMaker, the system the factory has always worked with: it is the client’s front door, and the order ends up there, as a file WinMaker opens. The client never sees internal costs or margin: only the final price reaches the browser and the app.',
+      'The quoting platform does not replace WinMaker, the system the factory has always worked with: it is the client’s front door, and the order ends up there, as a file WinMaker opens. The client never sees internal costs or margin: only the final price reaches the browser and the app.',
     adminLabel: 'the other side: administration',
     adminHeading: 'An internal panel where technicians load the factory’s reality.',
     admin: [
@@ -1421,7 +1421,7 @@ const en: typeof es = {
     qualityNote:
       'The “shadow mode”: a tool that compares, window by window, what my system calculates against the real parts breakdown from the factory software. It measures how far off I am before calling a price good. Then came the real test: orders the factory priced in its own software and sent back, with one fixed rule: every gap gets closed with a cause, not a coefficient.',
     shotsLabel: 'demo',
-    shotsHeading: 'The quoter in action.',
+    shotsHeading: 'The platform in action.',
     learningsLabel: 'takeaways',
     learnings: [
       'The hard problem is rarely the visible one: the screen was the easy part, the value was in calculating well and validating the numbers.',
@@ -1435,10 +1435,10 @@ const en: typeof es = {
     ctaContact: 'Contact',
     ctaMore: 'More projects',
     gallery: [
-      { kind: 'video', src: '/assets/projects/cotizador/video_recorrido_sistema.mp4', alt: 'Video walkthrough of the quoter, from building the window to the submitted order', caption: 'System walkthrough: from building the window in 3D to the submitted order.', width: 1280, height: 720, loop: false },
+      { kind: 'video', src: '/assets/projects/cotizador/video_recorrido_sistema.mp4', alt: 'Video walkthrough of the quoting platform, from building the window to the submitted order', caption: 'System walkthrough: from building the window in 3D to the submitted order.', width: 1280, height: 720, loop: false },
       { kind: 'video', src: '/assets/projects/cotizador/ventana_rotando.mp4', alt: 'Quoted window rendered in 3D rotating on its axis', caption: '3D visualization: the quoted window rotates to be seen from any angle.', width: 1280, height: 720, loop: true },
       { kind: 'image', src: '/assets/projects/cotizador/pdf_generado_cotizacion.png', alt: 'Generated PDF with the assembled quote', caption: 'PDF generated automatically with the assembled quote, ready to save or share.', width: 990, height: 1041, loop: false },
-      { kind: 'image', src: '/assets/projects/cotizador/panel_interno_1.png', alt: 'Internal technical-data panel of the quoter', caption: 'The internal panel: technical recipes, catalogs and the parameters that feed the engine.', width: 1920, height: 989, loop: false },
+      { kind: 'image', src: '/assets/projects/cotizador/panel_interno_1.png', alt: 'Internal technical-data panel of the quoting platform', caption: 'The internal panel: technical recipes, catalogs and the parameters that feed the engine.', width: 1920, height: 989, loop: false },
       { kind: 'image', src: '/assets/projects/cotizador/panel_interno_2.png', alt: 'Recipe load status with real-cost traffic light', caption: 'The “load status” view: what each recipe is missing to quote with real cost.', width: 1920, height: 1018, loop: false },
     ],
   },
@@ -1454,7 +1454,7 @@ const en: typeof es = {
     role: 'Sole developer: data model, SQL core, backend, frontend and deployment',
     yearLabel: 'Year',
     clientLabel: 'Client',
-    client: 'Grupo CPS, construction and aluminum joinery',
+    client: 'Grupo CPS, construction and aluminum windows and doors',
     code: { label: 'Code', note: 'Private · internal Grupo CPS tool' },
     stack: ['Next.js', 'TypeScript', 'Tailwind 4', 'shadcn/ui', 'Supabase', 'PostgreSQL', 'RLS', 'Coolify'],
     tagline: 'The whole company’s stock in one place: what’s in stock, where it is and which site it went to.',
@@ -1599,7 +1599,7 @@ const en: typeof es = {
       'Every AI answer is stored together with the exact figures it saw. Any conclusion can be traced back to the number behind it.',
     problemLabel: '01 · business problem',
     problem: [
-      'Arce started out doing something else: reading the state procurement portal (ARCE) every 15 minutes and telling the company which open aluminum tenders were worth bidding on. That part still runs.',
+      'Arce started out doing something else: reading the government procurement portal (ARCE) every 15 minutes and telling the company which open aluminum tenders were worth bidding on. That part still runs.',
       'Then management asked a bigger question: not which tender is useful today, but what is worth selling to the State, at what price and against whom. Open tenders in one field cannot answer that. It takes the full history of awards, for every product, compared honestly.',
     ],
     constraintsLabel: '02 · constraints',
