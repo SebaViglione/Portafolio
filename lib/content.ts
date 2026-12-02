@@ -18,7 +18,7 @@ import {
   Warehouse,
   Wrench,
 } from 'lucide-react';
-import { arceMedia } from './site';
+import { arceMedia, luxisMedia } from './site';
 
 export type Locale = 'es' | 'en';
 export const locales: Locale[] = ['es', 'en'];
@@ -53,10 +53,12 @@ export type CaseStudyGalleryItem = {
   loop: boolean;
 };
 
-// Shape compartido por los tres case studies (cotizador, stock, arce).
+// Shape compartido por los case studies (cotizador, stock, produccion, luxis, arce).
 // La estructura fija son cinco puntos numerados: problema de negocio,
 // restricciones, decisiones técnicas y por qué, qué se descartó y resultado
 // medible. Los campos opcionales habilitan secciones que no todos usan.
+// Galería: hasta 4 fotos por proyecto. Si un proyecto lleva más o menos, la
+// razón va en un comentario junto a su `gallery` (en el bloque `es`).
 export type CaseStudy = {
   title: string;
   back: string;
@@ -75,6 +77,8 @@ export type CaseStudy = {
   summary: string;
   metricValue: string;
   metricText: string;
+  // Foto real (no captura), arriba del case study; no cuenta en las 4 de la galería.
+  photo?: { src: string; alt: string; caption: string; width: number; height: number };
   problemLabel: string;
   problem: string[];
   constraintsLabel: string;
@@ -129,7 +133,7 @@ export type CaseStudy = {
   gallery: CaseStudyGalleryItem[];
 };
 
-export type CaseStudySlug = 'cotizador' | 'stock' | 'arce';
+export type CaseStudySlug = 'cotizador' | 'stock' | 'produccion' | 'luxis' | 'arce';
 
 const es = {
   nav: {
@@ -164,6 +168,8 @@ const es = {
     portraitAlt: 'Sebastián Viglione',
     portraitName: 'Sebastián Viglione',
     portraitRole: 'software a medida',
+    pitchAlt: 'Sebastián Viglione presentando Luxis en el escenario de build 101',
+    pitchCaption: 'Presentando Luxis en build 101 · top 10 entre +100 equipos',
     areasLabel: 'En producción hoy',
     areas: [
       { title: 'Cotizador de aberturas', tag: '', text: 'El cliente arma su pedido y ve el precio; el pedido llega solo a la fábrica.', icon: Calculator },
@@ -206,12 +212,13 @@ const es = {
         icon: CodeXml,
         bullets: [
           'Diseño, construyo y mantengo los sistemas internos de punta a punta: modelo de datos, reglas de negocio, API, interfaz y deploy.',
-          'El cotizador y el sistema de stock están en producción: los usan clientes, ventas, logística, obra y dirección. Arce, que analiza las compras del Estado, está en una nueva etapa.',
+          'El cotizador y el sistema de stock están en producción: los usan clientes, ventas, logística, obra y dirección. El sistema de producción del taller está desplegado y arranca con una prueba piloto. Arce, que analiza las compras del Estado, está en una nueva etapa.',
           'Los conecto con los tableros de Monday de la empresa para que la producción y las tareas avancen sin cargar los datos dos veces.',
         ],
         links: [
           { label: 'Cotizador', href: '/cotizador' },
           { label: 'Depósitos', href: '/stock' },
+          { label: 'Producción', href: '/produccion' },
           { label: 'Arce', href: '/arce' },
         ],
       },
@@ -270,9 +277,9 @@ const es = {
   ],
 
   work: {
-    heading: 'Tres sistemas, hechos de cero.',
-    monoLabel: '[ proyectos ] — grupo cps',
-    statusChip: '2 en producción · 1 en nueva etapa',
+    heading: 'Cinco sistemas, hechos de cero.',
+    monoLabel: '[ proyectos ] — sistemas',
+    statusChip: '2 en producción · 1 en piloto · 1 de hackathon · 1 en nueva etapa',
     sitesLabel: 'sitios web',
     sitesHeading: 'También hago sitios web.',
     sitesNote: 'Freelance, para clientes de Uruguay y de Estados Unidos, y los sitios de Grupo CPS.',
@@ -288,7 +295,7 @@ const es = {
         kind: 'Motor de cálculo · Full-stack',
         year: '2026',
         cta: 'Ver case study',
-        image: '/assets/projects/cotizador/imagen_hero.png',
+        image: '/assets/projects/cotizador/configurador-3d.webp',
         tags: ['Next.js', 'TypeScript', 'Three.js', 'Supabase', 'Pricing engine'],
         summary: {
           problem: 'El precio de una abertura no sale del m²: depende de cuánto aluminio y vidrio lleva de verdad.',
@@ -305,12 +312,46 @@ const es = {
         kind: 'Sistema de stock · Grupo CPS',
         year: '2026',
         cta: 'Ver case study',
-        image: '/assets/projects/depositos_cps/dashboard_inicial.png',
+        image: '/assets/projects/depositos_cps/inicio.webp',
         tags: ['Next.js', 'Supabase', 'PostgreSQL', 'RLS'],
         summary: {
           problem: 'El stock de depósitos y obras vivía en planillas, mensajes y memoria.',
           decision: 'Un kardex inmutable con las reglas en PostgreSQL: el stock no se edita, se registra.',
           result: '100% de los saldos trazables y stock negativo imposible, incluso con operaciones simultáneas.',
+        },
+      },
+      {
+        name: 'Producción en taller',
+        domain: 'Case study',
+        url: '/produccion',
+        description: 'La continuación del cotizador, puertas adentro: órdenes de producción, tandas con su plan de corte, tablets en las mesas del taller y un depósito que baja con lo que se corta.',
+        label: 'TALLER',
+        kind: 'Producción · Grupo CPS',
+        year: '2026',
+        cta: 'Ver case study',
+        image: '/assets/projects/produccion/plan-de-corte.webp',
+        tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase'],
+        summary: {
+          problem: 'Cuando un pedido se ganaba, el taller seguía en papel: nadie sabía en qué iba cada obra sin ir a preguntar.',
+          decision: 'Una sola app con el cotizador: la orden nace del pedido y las tablets del taller leen las mismas tablas.',
+          result: 'Desplegado y en piloto. El armado de barras quedó a la par del software de fábrica: 3.170 contra 3.176.',
+        },
+      },
+      {
+        name: 'Luxis',
+        domain: 'Case study',
+        url: '/luxis',
+        description: 'Analizador de licitaciones públicas para barracas de materiales: encuentra los llamados donde pueden vender, lee el pliego, calcula el precio ganador histórico y marca qué documentación falta. Hecho en un día en el hackathon build 101, en un equipo de tres: top 10 entre más de 100 equipos postulados.',
+        label: 'LUXIS',
+        kind: 'Datos & IA · Hackathon',
+        year: '2026',
+        cta: 'Ver case study',
+        image: '/assets/projects/luxis/precio-ganador.webp',
+        tags: ['Next.js', 'PostgreSQL', 'pgvector', 'IA', 'MCP'],
+        summary: {
+          problem: 'Las barracas chicas casi no le venden al Estado: pliegos de cien páginas y ninguna pista de a qué precio se gana.',
+          decision: 'La IA decide lo que es lenguaje; el precio ganador sale de SQL sobre las adjudicaciones reales.',
+          result: 'Top 10 entre más de 100 equipos postulados, desplegado en un día con datos reales.',
         },
       },
       {
@@ -559,7 +600,7 @@ const es = {
     solutionHeading: 'Una app full-stack con un motor de cálculo en el núcleo.',
     solution: [
       { title: 'Armado paso a paso, con la ventana en 3D', text: 'El cliente elige tipo, medidas, línea, vidrio, color y accesorios en cuatro pantallas, con el precio en vivo. Ve la abertura en 3D, que puede girar, y el dibujo técnico, y puede comparar líneas y vidrios antes de decidir.' },
-      { title: 'Cotizar sin crear cuenta', text: 'Primero deja sus datos de contacto y después arma la ventana. Quien tiene cuenta guarda borradores y pedidos.' },
+      { title: 'Cotizar sin crear cuenta', text: 'Arma el pedido y recién al final deja sus datos de contacto: recibe un link y el PDF. Quien tiene cuenta guarda borradores y pedidos.' },
       { title: 'Varias aberturas por pedido', text: 'Suma, duplica y ajusta aberturas en un mismo pedido hasta dejarlo como quiere.' },
       { title: 'Cotización en PDF', text: 'Un PDF prolijo con todas las ventanas, sus especificaciones y el total. Los revendedores tienen una versión con su propia marca para dársela a su cliente.' },
       { title: 'Pedido congelado y seguimiento', text: 'Al enviarlo se guardan los precios y nombres de ese momento, y nada se recalcula por detrás. En "Mis pedidos" ve el estado de cada uno y puede compartir un resumen por un link privado.' },
@@ -638,7 +679,7 @@ const es = {
     ],
     qualityNote:
       'El "modo sombra": una herramienta que compara, ventana por ventana, lo que calcula mi sistema contra el desglose real de piezas del software de fábrica. Sirve para medir cuánto me desvío antes de dar un precio por bueno. Después vino la prueba de verdad: pedidos que la fábrica valoró en su software y devolvió, con una regla fija: cada diferencia se cierra con una causa, no con un coeficiente.',
-    shotsLabel: 'demo',
+    shotsLabel: 'capturas',
     shotsHeading: 'El cotizador en acción.',
     learningsLabel: 'aprendizajes',
     learnings: [
@@ -652,12 +693,12 @@ const es = {
     ctaText: 'El código es privado, pero puedo contar en detalle cómo está hecho. Escribime si te interesa esto o querés hablar de una posición.',
     ctaContact: 'Contacto',
     ctaMore: 'Ver más proyectos',
+    // Cuatro fotos. Los dos videos que había mostraban la interfaz anterior al rediseño y se sacaron.
     gallery: [
-      { kind: 'video', src: '/assets/projects/cotizador/video_recorrido_sistema.mp4', alt: 'Recorrido en video por el cotizador, del armado de la ventana al pedido enviado', caption: 'Recorrido por el sistema: del armado de la abertura en 3D al pedido enviado.', width: 1280, height: 720, loop: false },
-      { kind: 'video', src: '/assets/projects/cotizador/ventana_rotando.mp4', alt: 'Ventana cotizada renderizada en 3D girando sobre su eje', caption: 'Visualización 3D: la ventana cotizada gira para verse desde cualquier ángulo.', width: 1280, height: 720, loop: true },
-      { kind: 'image', src: '/assets/projects/cotizador/pdf_generado_cotizacion.png', alt: 'PDF generado con la cotización armada', caption: 'PDF generado automáticamente con la cotización armada, listo para guardar o compartir.', width: 990, height: 1041, loop: false },
-      { kind: 'image', src: '/assets/projects/cotizador/panel_interno_1.png', alt: 'Panel interno de carga técnica del cotizador', caption: 'El panel interno: recetas técnicas, catálogos y parámetros que alimentan el motor.', width: 1920, height: 989, loop: false },
-      { kind: 'image', src: '/assets/projects/cotizador/panel_interno_2.png', alt: 'Estado de carga de recetas con semáforo de costo real', caption: 'El "estado de carga": qué le falta a cada receta para cotizar con costo real.', width: 1920, height: 1018, loop: false },
+      { kind: 'image', src: '/assets/projects/cotizador/configurador-3d.webp', alt: 'Configurador del cotizador con la abertura en 3D y el precio en vivo', caption: 'El armado paso a paso: color y extras, con la abertura en 3D, el precio en vivo y la misma ventana comparada en las otras líneas.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/cotizador/cotizacion-resumen.webp', alt: 'Resumen de una cotización con tres aberturas y su total', caption: 'El resumen que recibe el cliente en un link privado: cada abertura con su dibujo y su precio, el total con impuestos y el PDF. Pedido de ejemplo.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/cotizador/cotizacion-pdf.webp', alt: 'PDF de la cotización generado por el sistema', caption: 'La cotización en PDF, con el dibujo y las especificaciones de cada abertura. Pedido de ejemplo.', width: 1405, height: 1500, loop: false },
+      { kind: 'image', src: '/assets/projects/cotizador/panel-interno.webp', alt: 'Panel interno del cotizador', caption: 'El panel interno: lo que hay para hacer hoy y los catálogos que alimentan el precio, que mantienen los técnicos. Copia local con datos de ejemplo.', width: 1920, height: 1120, loop: false },
     ],
   },
 
@@ -789,9 +830,10 @@ const es = {
     ctaContact: 'Contacto',
     ctaMore: 'Ver más proyectos',
     gallery: [
-      { kind: 'image', src: '/assets/projects/depositos_cps/dashboard_inicial.png', alt: 'Dashboard de inicio del sistema de depósitos de Grupo CPS', caption: 'El dashboard de inicio: stock valorizado, movimientos de los últimos 30 días, stock por depósito, gasto por obra y alertas de pedidos vencidos, transferencias demoradas y stock bajo mínimo.', width: 1920, height: 1079, loop: false },
-      { kind: 'image', src: '/assets/projects/depositos_cps/kardex_deposito.png', alt: 'Kardex por depósito con saldos y movimientos del período', caption: 'El kardex por depósito u obra: saldos del período, cada movimiento con su comprobante y su usuario, y anulaciones como contra-asiento. Nada se borra.', width: 1920, height: 1079, loop: false },
-      { kind: 'image', src: '/assets/projects/depositos_cps/orden_compra_pdf.png', alt: 'Orden de compra generada en PDF lista para firmar', caption: 'Orden de compra en PDF, lista para imprimir y firmar con el proveedor: el circuito físico también sale del sistema.', width: 1920, height: 1079, loop: false },
+      { kind: 'image', src: '/assets/projects/depositos_cps/inicio.webp', alt: 'Inicio del sistema de depósitos con stock valorizado, movimientos y stock por depósito', caption: 'El inicio, con los widgets que elige cada usuario: stock valorizado, movimientos de los últimos 30 días, stock por depósito, gasto por obra y stock bajo mínimo. Base local con datos de ejemplo.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/depositos_cps/kardex-obra.webp', alt: 'Kardex de una obra con saldos y movimientos del período', caption: 'El kardex de una obra: saldos del período y cada movimiento con su comprobante y su usuario. La anulación de un consumo aparece como contra-asiento; nada se borra.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/depositos_cps/orden-compra.webp', alt: 'Orden de compra con recepciones parciales', caption: 'Una orden de compra recibida de a tandas: pedido, recibido y pendiente por renglón, cada recepción con su remito y el total en pesos y en dólares.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/depositos_cps/herramienta-historial.webp', alt: 'Ficha de una herramienta con su historial por número de serie', caption: 'Una herramienta por número de serie y toda su vida: alta, salida a obra, devolución, rota, ida y vuelta de reparación y otra vez a obra.', width: 1920, height: 1120, loop: false },
     ],
   },
 
@@ -905,8 +947,271 @@ const es = {
     ctaMore: 'Ver más proyectos',
     gallery: [
       { kind: 'image', src: '/assets/projects/arce/mercado-oportunidades.webp', alt: 'Tablero de Arce: ranking de productos por índice de oportunidad y el informe de la IA', caption: 'Qué vender: productos ordenados por índice de oportunidad, con sus cuatro componentes, y el informe que la IA escribe a partir de esas cifras. Datos sintéticos de demostración.', width: 1920, height: 1200, loop: false },
+      { kind: 'image', src: '/assets/projects/arce/mercado-informe-ia.webp', alt: 'Informe del mercado que escribe la IA en Arce', caption: 'El informe para la dirección: qué atacar y en qué orden, con precio de entrada, a quién vigilar y el riesgo de cada producto. Todo lo que dice sale de las estadísticas del tablero. Datos sintéticos.', width: 1244, height: 1788, loop: false },
       { kind: 'image', src: '/assets/projects/arce/mercado-producto-ia.webp', alt: 'Ficha de producto en Arce con el veredicto de la IA', caption: 'Ficha de un producto: el veredicto de la IA con precio de entrada apoyado en los percentiles, competidores que importan y a quién venderle primero. Datos sintéticos.', width: 1920, height: 1467, loop: false },
       { kind: 'image', src: '/assets/projects/arce/mercado-proveedor.webp', alt: 'Ficha de un competidor en Arce', caption: 'Ficha de un competidor: cuánto gana por mes, qué vende, a quién y con qué tasa de éxito. Datos sintéticos.', width: 1920, height: 1200, loop: false },
+    ],
+  },
+
+  produccion: {
+    title: 'Producción en taller',
+    back: 'Volver',
+    backFull: 'Volver a proyectos',
+    caseLabel: 'case study',
+    category: 'Producción · Full-stack',
+    year: '2026',
+    roleLabel: 'Rol',
+    role: 'Desarrollador único: relevamiento con el taller, modelo de datos, plan de corte, panel, tablets y deploy',
+    yearLabel: 'Año',
+    clientLabel: 'Cliente',
+    client: 'Grupo CPS, taller de aberturas de aluminio y vidrio',
+    code: { label: 'Código', note: 'Privado · desplegado en Grupo CPS, en piloto con el taller' },
+    stack: ['Next.js 16', 'React', 'TypeScript', 'PostgreSQL', 'Supabase self-hosted', 'React PDF', 'Jest', 'Coolify'],
+    tagline: 'Del pedido ganado a la abertura terminada: qué se corta, en qué orden y quién lo tiene.',
+    summary:
+      'La continuación del cotizador, puertas adentro. Cuando un pedido se gana, el sistema arma su orden de producción con el despiece ya calculado. El encargado del taller junta obras en tandas y ve el plan de corte barra por barra, cada mesa trabaja desde una tablet que le muestra solo lo suyo, y el depósito baja con lo que de verdad se mandó a cortar. Antes de construirlo lo probé con un simulador y lo medí contra los datos del software de fábrica.',
+    metricValue: 'En piloto',
+    metricText:
+      'Desplegado desde noviembre de 2026 y probado de punta a punta sobre una copia de la base real. El taller lo vio funcionando con obras de ejemplo y decidió empezar por una prueba piloto en la mesa de corte.',
+    problemLabel: '01 · problema de negocio',
+    problem: [
+      'El cotizador resolvió la entrada: el cliente arma su pedido y recibe un precio. Pero cuando el pedido se gana empieza otro trabajo, y ese seguía en papel. El encargado del taller arma la orden, saca la optimización de cortes en el software de fábrica, la imprime y la reparte.',
+      'Con el papel no se sabe en qué va cada obra sin ir a preguntar. Dos obras listas para producir cuentan con las mismas barras del depósito. Y los retales se guardan, pero saber cuáles hay depende de la memoria de quien corta.',
+      'La meta: que cada orden salga del sistema con todo lo que el taller necesita para cortar, y que cada mesa vea qué le toca.',
+    ],
+    constraintsLabel: '02 · restricciones',
+    constraintsHeading: 'Lo que había que tener en cuenta.',
+    constraints: [
+      { title: 'El software de fábrica no se va', text: 'Hay obras que se presupuestan en WinMaker y no pasan por la web. El sistema tenía que recibir también esas órdenes, que solo existen como un PDF.' },
+      { title: 'Un taller que no trabaja en cadena', text: 'No hay máquinas automáticas y la misma gente corta, pone accesorios y arma. Lo que se construyera tenía que seguir esa forma de trabajar, no imponer otra.' },
+      { title: 'Manos ocupadas y sin impresora de etiquetas', text: 'Pantallas para tablet, con botones grandes y pocas decisiones. Y mientras no haya impresora, el ticket de cada pieza se muestra en la pantalla.' },
+      { title: 'Un depósito sin contar', text: 'El stock real todavía no tiene su conteo inicial. Por eso lo que falta en el depósito es un aviso, no un freno.' },
+    ],
+    insightLabel: 'la decisión clave',
+    insightHeading: 'Primero un simulador y una medición; después, una sola app.',
+    insight: [
+      'Antes de tocar la base armé un simulador: una laptop haciendo de encargado y una tablet haciendo de mesa, con datos propios. Sirvió para que la gente del taller dijera qué estaba mal antes de que estuviera construido.',
+      'En paralelo medí con los datos de la empresa en vez de suponer: leí las 116 órdenes de producción que había en el archivo y comparé mi armado de barras contra 36 diagramas de corte reales del software de fábrica.',
+      'Con eso a la vista, la decisión fue no hacer un segundo sistema. El cotizador arma la orden de producción de cada pedido, y el taller entra por su propio dominio a un panel y a unas tablets que leen las mismas tablas. No hay nada que sincronizar.',
+    ],
+    beforeAfterText:
+      'Los mismos cortes, la misma barra y el mismo disco, sobre 36 diagramas de corte reales: 254 perfiles y 18.795 piezas. El armado nuevo usa menos barras que el software de fábrica en 10 perfiles, las mismas en 236 y una más en 8. La idea no era ganarle, sino poder armar las barras desde el sistema sin gastar más aluminio que hoy.',
+    beforeLabel: 'Software de fábrica',
+    beforeValue: '3.176 barras',
+    afterLabel: 'Armado nuevo',
+    afterValue: '3.170 barras',
+    decisionsLabel: '03 · decisiones técnicas y por qué',
+    decisionsHeading: 'Por qué está armado así.',
+    decisions: [
+      { title: 'Una sola app, dos dominios', text: 'El cotizador y producción son la misma aplicación y la misma base; cada dominio muestra lo suyo. La orden nace del pedido, sin exportar ni volver a cargar nada.' },
+      { title: 'La orden nace al ganar y se congela al acopiar', text: 'Cuando el pedido se gana, se crea su orden como borrador para que el taller la vea venir. Cuando la oficina marca que el material está acopiado, el despiece se congela y cada unidad recibe su código. Desde ahí el pedido ya no se recalcula.' },
+      { title: 'Tandas: juntar obras para cortar mejor', text: 'El encargado manda al taller una o varias obras juntas y el sistema arma las barras entre todas. Rinde cuando comparten perfil y color: con las órdenes reales de 2026, cerca de una barra por cada perfil y color compartido.' },
+      { title: 'El plan de corte se guarda con la tanda', text: 'Qué pieza va en cada barra, de qué obra y de qué abertura es, y qué retal sobra. Las tablets muestran ese plan tal cual; nadie lo recalcula después.' },
+      { title: 'El depósito baja con lo que se manda a cortar', text: 'Acopiar reserva el material para esa obra. Mandar una tanda descuenta lo que esa tanda corta, y anularla lo devuelve. Los retales entran solos al depósito al cerrar cada barra, con código propio.' },
+      { title: 'Tablet por puesto, no por persona', text: 'Cada tablet entra con la clave de su puesto; quien llega toca su nombre y ve su cola. El trabajo de cada tarea se reparte entre los que vinieron ese día.' },
+      { title: 'Leer el PDF en vez de pedir que carguen de nuevo', text: 'Las obras presupuestadas en WinMaker entran subiendo su orden en PDF. El lector se probó con las 116 órdenes del archivo: de 14.998 renglones no entendió 8, todos con un largo negativo que imprime el propio programa.' },
+      { title: 'Todo queda en el historial', text: 'Quién acopió, quién armó la tanda, quién cortó cada barra y cuándo. La orden se puede leer como una línea de tiempo.' },
+    ],
+    discardedLabel: '04 · qué se descartó',
+    discardedHeading: 'Lo que descarté en el camino.',
+    discarded: [
+      { title: 'Dos sistemas sincronizados', text: 'Un sistema de taller aparte habría obligado a copiar pedidos y despieces de un lado al otro. Con una sola base no hay nada que pueda quedar desfasado.' },
+      { title: 'Sacar piezas de una tanda empezada', text: 'Se discutió y se descartó: lo cortado no se deshace. Una urgencia va en otra tanda, con más prioridad.' },
+      { title: 'Hojas A4 con tickets para recortar', text: 'Fue la primera salida para trabajar sin impresora de etiquetas. La reemplazó el ticket en la pantalla de la tablet, hasta que la impresión sea automática.' },
+      { title: 'Imponer mi plan de corte de vidrio', text: 'En la medición mi plan usaba menos planchas que el software de fábrica, pero el taller corta de una forma que ese número no cuenta. Primero pregunté cómo cortan; el plan se ajustó después de mostrárselo.' },
+    ],
+    solutionLabel: 'qué se construyó',
+    solutionHeading: 'El recorrido de una obra, de la oficina a la mesa.',
+    solution: [
+      { title: 'La orden de producción', text: 'Una por proyecto, con el despiece del pedido, dónde va cada unidad y la orden de corte en PDF: una hoja por abertura con su dibujo, perfiles, accesorios y vidrio.' },
+      { title: 'Acopiado y reservas', text: 'Un botón en la oficina aparta el material de esa obra en el depósito, avisa lo que no alcanza y arma la lista de compra.' },
+      { title: 'Panel del taller', text: 'Las obras que vienen, las tandas con su prioridad, el plan de corte, cómo va cada mesa y quién tiene cada trabajo.' },
+      { title: 'Tablets en las mesas', text: 'Corte de aluminio barra por barra, corte de vidrio plancha por plancha, armado de DVH, accesorios y armado de la ventana.' },
+      { title: 'En vivo y problemas', text: 'Qué se hizo, qué se está haciendo y qué falta en cada mesa. Si alguien marca un problema desde su tablet, le llega al encargado.' },
+      { title: 'Fechas y entregas', text: 'Fecha de inicio y de entrega de cada obra, con un calendario para ver cuánto trabajo hay por delante.' },
+    ],
+    solutionNote:
+      'La abertura terminada sale con un código QR que abre su página en el teléfono. Y las obras que se presupuestan en WinMaker entran al mismo panel subiendo su orden en PDF, así el taller trabaja igual venga de donde venga el pedido.',
+    archLabel: 'arquitectura',
+    archHeading: 'Del pedido a la mesa, sobre las mismas tablas.',
+    architecture: [
+      { step: 'PED', title: 'Pedido ganado', text: 'El cotizador crea la orden de producción con el despiece del pedido.' },
+      { step: 'ORD', title: 'Orden de producción', text: 'Borrador hasta el acopio; después, despiece congelado y un código por unidad.' },
+      { step: 'TAN', title: 'Tanda', text: 'Una o varias obras, con su plan de barras y de planchas guardado.' },
+      { step: 'TRA', title: 'Trabajos por mesa', text: 'La tanda se reparte en trabajos por tarea y por persona.' },
+      { step: 'TAB', title: 'Tablets', text: 'Cada puesto ve su cola y marca lo hecho; cada corte genera su ticket.' },
+      { step: 'DEP', title: 'Depósito', text: 'Reservas, bajas por tanda y retales con código, todo como movimientos.' },
+    ],
+    archNote:
+      'El plan de corte es una función pura sobre el despiece congelado, igual que el motor de precios del cotizador. Por eso se pudo medir contra los datos del software de fábrica sin levantar ningún servicio.',
+    resultsLabel: '05 · resultado medible',
+    resultsHeading: 'Lo que se puede medir.',
+    results: [
+      { value: '18.795', label: 'piezas de 36 diagramas de corte reales para medir el armado de barras: 3.170 barras contra 3.176 del software de fábrica.' },
+      { value: '1,8 %', label: 'menos barras al cortar juntas las 11 órdenes reales de 2026, y hasta 2,8 % en un grupo de tres.' },
+      { value: '83 %', label: 'de las piezas con su ángulo de corte resuelto solo con el PDF de la orden; 3.503 controles sin ninguna diferencia.' },
+      { value: 'En piloto', label: 'desplegado desde noviembre de 2026; el taller empieza por la mesa de corte.' },
+    ],
+    qualityLabel: 'calidad e ingeniería',
+    qualityHeading: 'Medido con los datos de la empresa.',
+    quality: [
+      { metric: 'Órdenes de fábrica leídas', value: '116 órdenes, 882 hojas' },
+      { metric: 'Renglones que el lector no entendió', value: '8 de 14.998' },
+      { metric: 'Barras contra el software de fábrica', value: '3.170 contra 3.176' },
+      { metric: 'Ángulos de corte', value: 'Sacados de los 2.641 programas de producto' },
+      { metric: 'Prueba de punta a punta', value: 'Sobre una copia de la base real, con obras de ejemplo' },
+    ],
+    qualityNote:
+      'Antes de sumar el panel y las tablets hice una auditoría propia de lo que ya había y la convertí en un plan de corrección por tandas. Cada migración se ensaya dos veces sobre una copia de producción antes de aplicarse.',
+    shotsLabel: 'capturas',
+    shotsHeading: 'El taller, con obras de ejemplo.',
+    learningsLabel: 'aprendizajes',
+    learnings: [
+      'Un simulador barato dejó que el taller opinara antes de que hubiera algo que rehacer.',
+      'Medir contra el sistema que ya usan cambia la conversación: deja de ser mi palabra contra la costumbre.',
+      'El taller sabe cosas que los datos no muestran: mi plan de vidrio usaba menos planchas y aun así no servía para cómo cortan.',
+      'Mostrarlo funcionando a quienes lo van a usar dejó catorce pedidos concretos en una sola reunión.',
+    ],
+    ctaHeading: '¿Querés hablar de este proyecto?',
+    ctaText: 'El código es privado, pero puedo contar en detalle cómo está hecho. Escribime si tu taller o tu fábrica todavía se ordenan con papel, o si querés hablar de una posición.',
+    ctaContact: 'Contacto',
+    ctaMore: 'Ver más proyectos',
+    gallery: [
+      { kind: 'image', src: '/assets/projects/produccion/panel-taller.webp', alt: 'Panel del taller con las obras que vienen y las que están listas para armar una tanda', caption: 'El panel del encargado: cuántas aberturas hay listas, las obras que vienen y las que ya tienen el material acopiado y se pueden juntar en una tanda. Obras de ejemplo.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/produccion/plan-de-corte.webp', alt: 'Plan de corte de una tanda, barra por barra', caption: 'El plan de corte de una tanda: cada barra con sus piezas, de qué abertura es cada una y lo que sobra. El color agrupa las piezas de una misma abertura.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/produccion/tablet-corte.webp', alt: 'Tablet de la mesa de corte de aluminio', caption: 'La tablet de la mesa de corte: la barra en curso con las piezas ya cortadas y la que sigue, y la cola de barras de esa persona.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/produccion/mesas.webp', alt: 'Avance de cada mesa del taller y reparto del trabajo', caption: 'Cómo va cada mesa: un problema avisado desde una tablet, el avance de la tanda por tarea y quién tiene lo que falta, con el tiempo estimado.', width: 1920, height: 1120, loop: false },
+    ],
+  },
+
+  luxis: {
+    title: 'Luxis',
+    back: 'Volver',
+    backFull: 'Volver a proyectos',
+    caseLabel: 'case study',
+    category: 'Datos & IA · Hackathon',
+    year: '2026',
+    roleLabel: 'Rol',
+    role: 'Base de datos, ingesta del portal, IA de matching, precios y lectura de pliegos, servidor MCP y deploy',
+    yearLabel: 'Año',
+    clientLabel: 'Origen',
+    client: 'Hackathon build 101, en un equipo de tres · top 10 entre más de 100 equipos',
+    code: { label: 'Código', note: 'Público en GitHub', href: luxisMedia.repo, cta: 'Ver repositorio' },
+    stack: ['Next.js 16', 'TypeScript', 'PostgreSQL', 'pgvector', 'Drizzle', 'Supabase', 'Vercel AI SDK', 'Zod', 'MCP', 'Vercel'],
+    tagline: 'Licitaciones del Estado para barracas: cuáles te sirven, a qué precio se ganan y qué papeles te faltan.',
+    summary:
+      'Luxis lee los llamados del portal de compras estatales de Uruguay y le dice a una barraca de materiales de construcción en cuáles puede vender, con un porcentaje de confianza y el motivo. Para cada llamado lee el pliego, calcula a qué precio se ganó ese artículo antes y marca qué documentación falta y si se llega a conseguirla antes del cierre. Lo construimos entre tres en build 101, un hackathon de un día, y quedamos entre los diez mejores de más de 100 equipos postulados. Mi parte fue la base, los datos y la IA que decide, calcula y lee.',
+    metricValue: 'Top 10',
+    metricText:
+      'Entre más de 100 equipos postulados a build 101. De la idea a la app desplegada en un día, con datos reales del portal de compras estatales: ni las licitaciones, ni los precios, ni las respuestas de la IA estaban simulados.',
+    photo: {
+      src: '/assets/projects/luxis/pitch-build-101.webp',
+      alt: 'Sebastián Viglione presentando Luxis en el escenario de build 101, junto a sus dos compañeros de equipo',
+      caption: 'Presentando Luxis en el pitch de build 101, con mis dos compañeros de equipo.',
+      width: 2400,
+      height: 1600,
+    },
+    problemLabel: '01 · problema de negocio',
+    problem: [
+      'El Estado uruguayo compra portland, hierro, arena y chapas todas las semanas, pero las barracas chicas y medianas casi no le venden. No es por precio: es por el trabajo que cuesta enterarse y presentarse.',
+      'El portal de compras busca mal y no avisa. Cada llamado trae un pliego de 30 a 100 páginas, a veces repartido en varios archivos dentro de un ZIP o un RAR, que nadie en una barraca tiene tiempo de leer. Y aun leyéndolo quedan dos preguntas sin respuesta: a qué precio se gana y qué papeles piden.',
+      'La consigna del hackathon pedía un producto donde la IA fuera indispensable. Nosotros sumamos que funcionara de verdad al final del día.',
+    ],
+    constraintsLabel: '02 · restricciones',
+    constraintsHeading: 'Lo que había que tener en cuenta.',
+    constraints: [
+      { title: 'Un día', text: 'De la idea al deploy en una jornada, entre tres personas trabajando en paralelo sobre el mismo repositorio. Cada uno tenía sus carpetas, y los contratos entre módulos se escribieron antes que el código.' },
+      { title: 'Un portal que no está hecho para integrarse', text: 'Los datos son abiertos, pero llegan como XML en ventanas de pocos días, con páginas de detalle que hay que scrapear y pliegos en PDF, Word, Excel, ZIP y RAR.' },
+      { title: 'Ítems en texto libre', text: '«CHAPA GALV ACANALADA CAL24 1,08X3,05M» es una chapa que una barraca vende, pero ninguna regla lo sabe. Sin resolver eso no hay ni matching ni historial de precios.' },
+      { title: 'Una IA que no puede inventar', text: 'El dueño de una barraca va a cotizar con el número que le mostremos. Un precio inventado, o un requisito que el pliego no pide, es peor que no decir nada.' },
+    ],
+    insightLabel: 'la decisión clave',
+    insightHeading: 'IA para lo que es lenguaje; cuentas para lo que es número.',
+    insight: [
+      'Lo más rápido en un hackathon es pasarle todo a un modelo y mostrar lo que conteste. No lo hicimos: un precio «estimado» por un modelo no se puede defender ni repetir.',
+      'Partimos el problema en dos. Lo que es lenguaje lo resuelve el modelo: si una licitación es para esta barraca y con cuánta confianza, y qué exige un pliego de ochenta páginas. Lo que es número se calcula: el precio ganador sale de las adjudicaciones reales, en PostgreSQL, y la documentación que falta sale de cruzar los requisitos con lo que la empresa tiene y los días que quedan.',
+      'Y todo lo que devuelve el modelo pasa por un esquema. Si no encuentra una fecha en el pliego, devuelve vacío; no una fecha inventada.',
+    ],
+    decisionsLabel: '03 · decisiones técnicas y por qué',
+    decisionsHeading: 'Por qué está armado así.',
+    decisions: [
+      { title: 'El matching lo hace el modelo, con una escala escrita', text: 'El modelo evalúa cada licitación abierta del rubro contra el perfil de la empresa, ítem por ítem, y devuelve un porcentaje de confianza con el motivo en una o dos frases. La escala está en el prompt (de 90 a 100: vende todos los ítems principales y llega a la zona; menos de 40: no es para esta empresa), para que el número signifique lo mismo en todas.' },
+      { title: 'Precio ganador desde las adjudicaciones', text: 'Para cada ítem se buscan adjudicaciones del mismo artículo en los últimos 24 meses, en la misma moneda y unidad. El precio sugerido queda por debajo del precio del medio, sin irse al más barato, y se muestra con cuántas adjudicaciones hay detrás y quién gana más seguido.' },
+      { title: 'El mismo artículo, escrito distinto', text: 'Las descripciones se guardan como vectores con pgvector, y dos artículos cuentan como el mismo cuando su similitud pasa 0,92. Así un ítem encuentra sus adjudicaciones aunque el portal lo haya cargado de varias maneras.' },
+      { title: 'Precios atípicos, afuera', text: 'Una adjudicación a menos de un tercio o a más del triple del precio del medio casi siempre es un error de carga: otra unidad, otra moneda o un total en lugar del unitario. No entra en el precio sugerido ni en el gráfico.' },
+      { title: 'Los papeles que faltan no los decide la IA', text: 'El modelo extrae del pliego qué documentos piden. Qué falta sale de cruzar eso con los documentos de la empresa y una tabla de cuánto tarda cada trámite: si se llega antes del cierre aparece como oportunidad, y si no se avisa, pero no se descarta.' },
+      { title: 'Modelo rápido para lo masivo, fuerte para lo puntual', text: 'Leer todos los pliegos abiertos y evaluar todos los llamados corre con el modelo barato. El caro queda para cuando alguien pide releer un pliego o le hace una pregunta. Los modelos se nombran en un solo archivo y el proveedor se cambia con una variable.' },
+      { title: 'Un servidor MCP de solo lectura', text: 'La base de precios y los llamados abiertos se pueden consultar desde Claude, ChatGPT o un sistema propio sin pasar por la app: cuatro herramientas de solo lectura sobre datos que ya son públicos.' },
+    ],
+    discardedLabel: '04 · qué se descartó',
+    discardedHeading: 'Lo que descartamos en el camino.',
+    discarded: [
+      { title: 'Decidir por palabras clave', text: 'Las palabras sirven para el filtro grueso del rubro, no para decidir si un llamado es para esta empresa. Una obra llave en mano nombra portland y no es una venta de materiales.' },
+      { title: 'Que el modelo estime el precio', text: 'No se puede defender ni repetir. El precio y su explicación salen de las adjudicaciones; el modelo no toca los números.' },
+      { title: 'Convertir monedas', text: 'Pasar dólares a pesos le suma un supuesto a cada precio. Las estadísticas se agrupan por moneda y por unidad.' },
+      { title: 'Guardar los archivos de los pliegos', text: 'Se guarda el texto extraído y se enlaza al original en el portal. Menos infraestructura para montar en un día y nada que mantener sincronizado.' },
+    ],
+    solutionLabel: 'qué se construyó',
+    solutionHeading: 'De «qué vendés» a «presentate a esta».',
+    solution: [
+      { title: 'Conocer la empresa', text: 'El perfil se arma subiendo archivos o la web de la barraca, o con una entrevista por chat o por voz que pregunta solo lo que falta.' },
+      { title: 'Licitaciones que te sirven', text: 'Un tablero con los llamados abiertos ordenados por confianza, cada uno con su resumen y el motivo.' },
+      { title: 'El pliego, leído', text: 'Qué compran, cuánto, dónde se entrega y cuándo cierra, con los requisitos, las fechas clave y las cláusulas de riesgo.' },
+      { title: 'A qué precio se gana', text: 'Por cada ítem: entre qué precios estuvo la mitad de las adjudicaciones, el precio sugerido y quién lo gana más seguido.' },
+      { title: 'Qué papeles faltan', text: 'Cada requisito contra lo que la empresa ya tiene, con lo que tarda conseguir lo que falta y si se llega antes del cierre.' },
+      { title: 'La base, desde tu propia IA', text: 'Precio ganador de un artículo, cotización de una lista entera, llamados abiertos y la ficha de un llamado, por MCP.' },
+    ],
+    solutionNote:
+      'Fuimos tres. Yo armé la base y el esquema, la ingesta del portal, el matching, el precio ganador, la lectura del pliego con la documentación que falta, el servidor MCP, la integración y el deploy. El registro, el armado del perfil, la entrevista por voz y el chat con el pliego, y buena parte de la interfaz, el calendario y las notificaciones son de mis dos compañeros.',
+    archLabel: 'arquitectura',
+    archHeading: 'Del portal a una recomendación con precio.',
+    architecture: [
+      { step: '01', title: 'Portal de compras estatales', text: 'Reportes XML por ventanas de días, páginas de detalle y archivos de pliego.' },
+      { step: '02', title: 'Ingesta', text: 'Normaliza fechas, monedas y texto; desarma ZIP y RAR y extrae el texto de PDF, Word y Excel.' },
+      { step: '03', title: 'PostgreSQL + pgvector', text: 'Llamados, ítems, adjudicaciones y oferentes, con las descripciones y los párrafos de los pliegos como vectores.' },
+      { step: '04', title: 'IA con salida estructurada', text: 'Matching y lectura del pliego contra esquemas Zod, con temperatura 0.' },
+      { step: '05', title: 'Cálculo', text: 'Precio ganador con percentiles en SQL; documentación que falta, con reglas y plazos.' },
+      { step: '06', title: 'App y MCP', text: 'Next.js en Vercel: tablero, ficha del llamado, chat y calendario, más el servidor MCP.' },
+    ],
+    archNote:
+      'Las rutas que hablan con el portal corren en São Paulo: desde Estados Unidos, el portal corta la conexión. Lo descubrimos con el primer deploy.',
+    resultsLabel: '05 · resultado medible',
+    resultsHeading: 'Lo que se puede medir.',
+    results: [
+      { value: 'Top 10', label: 'entre más de 100 equipos postulados al hackathon, con la app desplegada en un día y datos reales del portal.' },
+      { value: '8 de 10', label: 'oportunidades reales encontradas al evaluar el matching con 20 casos etiquetados a mano, sin ningún falso positivo.' },
+      { value: '65.254', label: 'adjudicaciones analizadas para calcular los precios ganadores, con datos desde 2024 (al 2 de diciembre de 2026).' },
+      { value: '4', label: 'herramientas de solo lectura en el servidor MCP, para consultar precios y llamados desde otra IA o desde un sistema propio.' },
+    ],
+    qualityLabel: 'calidad e ingeniería',
+    qualityHeading: 'Cómo se midió.',
+    quality: [
+      { metric: 'Evaluación del matching', value: '20 casos etiquetados a mano' },
+      { metric: 'Con umbral de confianza 40', value: 'Precisión 1,00 · recall 0,80' },
+      { metric: 'Con umbral de confianza 60', value: 'Precisión 1,00 · recall 0,50' },
+      { metric: 'Salidas del modelo', value: 'Validadas contra esquemas Zod' },
+      { metric: 'Precio ganador', value: 'SQL sobre adjudicaciones, sin atípicos' },
+    ],
+    qualityNote:
+      'Son 20 casos: alcanza para elegir un umbral y para ver que no recomienda cualquier cosa, no para una estadística. Los casos y el resultado están en el repositorio.',
+    shotsLabel: 'capturas',
+    shotsHeading: 'Luxis por dentro, con una barraca de ejemplo.',
+    learningsLabel: 'aprendizajes',
+    learnings: [
+      'Con el tiempo contado, escribir los contratos entre módulos antes que el código fue lo que dejó a tres personas trabajar en paralelo sin pisarse.',
+      'Lo difícil de los datos públicos no es conseguirlos: es que el mismo artículo está escrito de muchas formas y con errores de carga.',
+      'Medir, aunque sea con 20 casos, cambia la discusión: el umbral dejó de ser una opinión.',
+      'Un producto con IA se defiende mejor cuando se puede decir qué hace el modelo y qué no.',
+    ],
+    ctaHeading: '¿Querés hablar de este proyecto?',
+    ctaText: 'El código es público. Si querés ver cómo está hecho, o estás pensando en algo parecido para tu empresa, escribime.',
+    ctaContact: 'Contacto',
+    ctaMore: 'Ver más proyectos',
+    gallery: [
+      { kind: 'image', src: '/assets/projects/luxis/licitaciones.webp', alt: 'Tablero de Luxis con licitaciones ordenadas por coincidencia', caption: 'El tablero: cada llamado con su puntaje de coincidencia, el motivo en una frase, lo que la barraca puede vender, el estado de los papeles y el monto estimado. Empresa de ejemplo, licitaciones reales.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/luxis/licitacion.webp', alt: 'Ficha de una licitación en Luxis con el resumen del pliego', caption: 'La ficha de un llamado: si conviene y por qué, si se llega con los papeles y el pliego resumido en un párrafo.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/luxis/precio-ganador.webp', alt: 'Precio ganador histórico por artículo en Luxis', caption: 'A qué precio se gana: el rango donde cayó la mitad de las ofertas ganadoras, el precio sugerido, la última adjudicación y quién suele ganar. Datos públicos de compras estatales.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/luxis/mcp.webp', alt: 'Servidor MCP de Luxis consultado desde un asistente', caption: 'La misma base desde otra IA: una pregunta, la llamada a la herramienta del servidor MCP y la respuesta real de la base, con la guía para conectarlo.', width: 1920, height: 1120, loop: false },
     ],
   },
 
@@ -951,6 +1256,8 @@ const en: typeof es = {
     portraitAlt: 'Sebastián Viglione',
     portraitName: 'Sebastián Viglione',
     portraitRole: 'custom software',
+    pitchAlt: 'Sebastián Viglione pitching Luxis on the build 101 stage',
+    pitchCaption: 'Pitching Luxis at build 101 · top 10 out of 100+ teams',
     areasLabel: 'In production today',
     areas: [
       { title: 'Window and door quoting', tag: '', text: 'The customer builds the order and sees the price; the order reaches the factory on its own.', icon: Calculator },
@@ -993,12 +1300,13 @@ const en: typeof es = {
         icon: CodeXml,
         bullets: [
           'I design, build and maintain the internal systems end to end: data model, business rules, API, interface and deploy.',
-          'The quoting platform and the stock system are in production, used by clients, sales, logistics, construction sites and management. Arce, which analyzes government purchasing, is in a new stage.',
+          'The quoting platform and the stock system are in production, used by clients, sales, logistics, construction sites and management. The workshop production system is deployed and starts with a pilot. Arce, which analyzes government purchasing, is in a new stage.',
           'I connect them to the company’s Monday boards so production and tasks move forward without entering data twice.',
         ],
         links: [
           { label: 'Quoting', href: '/cotizador' },
           { label: 'Depósitos', href: '/stock' },
+          { label: 'Production', href: '/produccion' },
           { label: 'Arce', href: '/arce' },
         ],
       },
@@ -1057,9 +1365,9 @@ const en: typeof es = {
   ],
 
   work: {
-    heading: 'Three systems, built from scratch.',
-    monoLabel: '[ projects ] — grupo cps',
-    statusChip: '2 in production · 1 in a new stage',
+    heading: 'Five systems, built from scratch.',
+    monoLabel: '[ projects ] — systems',
+    statusChip: '2 in production · 1 in pilot · 1 from a hackathon · 1 in a new stage',
     sitesLabel: 'websites',
     sitesHeading: 'I also build websites.',
     sitesNote: 'Freelance, for clients in Uruguay and the United States, plus the Grupo CPS sites.',
@@ -1075,7 +1383,7 @@ const en: typeof es = {
         kind: 'Pricing engine · Full-stack',
         year: '2026',
         cta: 'View case study',
-        image: '/assets/projects/cotizador/imagen_hero.png',
+        image: '/assets/projects/cotizador/configurador-3d.webp',
         tags: ['Next.js', 'TypeScript', 'Three.js', 'Supabase', 'Pricing engine'],
         summary: {
           problem: 'The price of a window does not come from square meters: it depends on how much aluminum and glass it really takes.',
@@ -1092,12 +1400,46 @@ const en: typeof es = {
         kind: 'Stock system · Grupo CPS',
         year: '2026',
         cta: 'View case study',
-        image: '/assets/projects/depositos_cps/dashboard_inicial.png',
+        image: '/assets/projects/depositos_cps/inicio.webp',
         tags: ['Next.js', 'Supabase', 'PostgreSQL', 'RLS'],
         summary: {
           problem: 'Stock across warehouses and sites lived in spreadsheets, messages and memory.',
           decision: 'An immutable ledger with the rules in PostgreSQL: stock is never edited, only recorded.',
           result: '100% traceable balances and negative stock made impossible, even with concurrent operations.',
+        },
+      },
+      {
+        name: 'Workshop Production',
+        domain: 'Case study',
+        url: '/produccion',
+        description: 'The quoting platform, continued behind the factory door: production orders, batches with their cutting plan, tablets at the workshop stations and a warehouse that goes down by what gets cut.',
+        label: 'TALLER',
+        kind: 'Production · Grupo CPS',
+        year: '2026',
+        cta: 'View case study',
+        image: '/assets/projects/produccion/plan-de-corte.webp',
+        tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase'],
+        summary: {
+          problem: 'Once an order was won, the workshop still ran on paper: nobody knew where a job stood without walking over to ask.',
+          decision: 'A single app with the quoting platform: the production order comes from the order and the workshop tablets read the same tables.',
+          result: 'Deployed and in pilot. Bar packing is on par with the factory software: 3,170 bars against 3,176.',
+        },
+      },
+      {
+        name: 'Luxis',
+        domain: 'Case study',
+        url: '/luxis',
+        description: 'A public tender analyzer for building-supply stores: it finds the tenders they can sell to, reads the bidding documents, calculates the historical winning price and flags the missing paperwork. Built in one day at the build 101 hackathon, on a team of three: top 10 out of more than 100 teams that applied.',
+        label: 'LUXIS',
+        kind: 'Data & AI · Hackathon',
+        year: '2026',
+        cta: 'View case study',
+        image: '/assets/projects/luxis/precio-ganador.webp',
+        tags: ['Next.js', 'PostgreSQL', 'pgvector', 'AI', 'MCP'],
+        summary: {
+          problem: 'Small building-supply stores barely sell to the State: hundred-page documents and no clue about the price that wins.',
+          decision: 'The AI decides what is language; the winning price comes from SQL over real awards.',
+          result: 'Top 10 out of more than 100 teams that applied, deployed in one day on real data.',
         },
       },
       {
@@ -1345,7 +1687,7 @@ const en: typeof es = {
     solutionHeading: 'A full-stack app with a pricing engine at its core.',
     solution: [
       { title: 'Step-by-step builder, with the window in 3D', text: 'The client picks type, dimensions, line, glass, color and accessories across four screens, with a live price. They see the window in 3D, which they can rotate, and the technical drawing, and can compare lines and glass before deciding.' },
-      { title: 'Quote without an account', text: 'They leave their contact details first and then build the window. Clients with an account keep drafts and orders.' },
+      { title: 'Quote without an account', text: 'They build the order and only leave their contact details at the end: they get a link and the PDF. Clients with an account keep drafts and orders.' },
       { title: 'Several windows per order', text: 'They add, duplicate and adjust windows in one order until it is the way they want.' },
       { title: 'Quote as a PDF', text: 'A clean PDF with all the windows, their specs and the total. Resellers get a version with their own brand to hand to their client.' },
       { title: 'Frozen order and tracking', text: 'On submit, the prices and names of that moment are saved and nothing is recalculated behind the scenes. In “My orders” they see the status of each one and can share a summary via a private link.' },
@@ -1424,7 +1766,7 @@ const en: typeof es = {
     ],
     qualityNote:
       'The “shadow mode”: a tool that compares, window by window, what my system calculates against the real parts breakdown from the factory software. It measures how far off I am before calling a price good. Then came the real test: orders the factory priced in its own software and sent back, with one fixed rule: every gap gets closed with a cause, not a coefficient.',
-    shotsLabel: 'demo',
+    shotsLabel: 'screenshots',
     shotsHeading: 'The platform in action.',
     learningsLabel: 'takeaways',
     learnings: [
@@ -1439,11 +1781,10 @@ const en: typeof es = {
     ctaContact: 'Contact',
     ctaMore: 'More projects',
     gallery: [
-      { kind: 'video', src: '/assets/projects/cotizador/video_recorrido_sistema.mp4', alt: 'Video walkthrough of the quoting platform, from building the window to the submitted order', caption: 'System walkthrough: from building the window in 3D to the submitted order.', width: 1280, height: 720, loop: false },
-      { kind: 'video', src: '/assets/projects/cotizador/ventana_rotando.mp4', alt: 'Quoted window rendered in 3D rotating on its axis', caption: '3D visualization: the quoted window rotates to be seen from any angle.', width: 1280, height: 720, loop: true },
-      { kind: 'image', src: '/assets/projects/cotizador/pdf_generado_cotizacion.png', alt: 'Generated PDF with the assembled quote', caption: 'PDF generated automatically with the assembled quote, ready to save or share.', width: 990, height: 1041, loop: false },
-      { kind: 'image', src: '/assets/projects/cotizador/panel_interno_1.png', alt: 'Internal technical-data panel of the quoting platform', caption: 'The internal panel: technical recipes, catalogs and the parameters that feed the engine.', width: 1920, height: 989, loop: false },
-      { kind: 'image', src: '/assets/projects/cotizador/panel_interno_2.png', alt: 'Recipe load status with real-cost traffic light', caption: 'The “load status” view: what each recipe is missing to quote with real cost.', width: 1920, height: 1018, loop: false },
+      { kind: 'image', src: '/assets/projects/cotizador/configurador-3d.webp', alt: 'Quoting configurator with the window in 3D and the live price', caption: 'Step-by-step configuration: color and extras, with the window in 3D, the live price and the same window compared across the other product lines.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/cotizador/cotizacion-resumen.webp', alt: 'Summary of a quote with three windows and its total', caption: 'The summary the client gets on a private link: each item with its drawing and price, the total with taxes and the PDF. Sample order.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/cotizador/cotizacion-pdf.webp', alt: 'Quote PDF generated by the system', caption: 'The quote as a PDF, with the drawing and specifications of each item. Sample order.', width: 1405, height: 1500, loop: false },
+      { kind: 'image', src: '/assets/projects/cotizador/panel-interno.webp', alt: 'Internal panel of the quoting platform', caption: 'The internal panel: what needs attention today and the catalogs that feed the price, maintained by the technicians. Local copy with sample data.', width: 1920, height: 1120, loop: false },
     ],
   },
 
@@ -1575,9 +1916,10 @@ const en: typeof es = {
     ctaContact: 'Contact',
     ctaMore: 'More projects',
     gallery: [
-      { kind: 'image', src: '/assets/projects/depositos_cps/dashboard_inicial.png', alt: 'Home dashboard of the Grupo CPS warehouse system', caption: 'The home dashboard: stock valuation, movements of the last 30 days, stock per warehouse, spending per site and alerts for overdue requests, delayed transfers and stock below minimum.', width: 1920, height: 1079, loop: false },
-      { kind: 'image', src: '/assets/projects/depositos_cps/kardex_deposito.png', alt: 'Warehouse ledger view with period balances and movements', caption: 'The ledger view per warehouse or site: period balances, every movement with its voucher and user, and voidings as reversing entries. Nothing gets deleted.', width: 1920, height: 1079, loop: false },
-      { kind: 'image', src: '/assets/projects/depositos_cps/orden_compra_pdf.png', alt: 'Purchase order generated as a PDF ready to sign', caption: 'A purchase order as a PDF, ready to print and sign with the supplier: the physical circuit comes out of the system too.', width: 1920, height: 1079, loop: false },
+      { kind: 'image', src: '/assets/projects/depositos_cps/inicio.webp', alt: 'Home screen of the warehouse system with valued stock, movements and stock per warehouse', caption: 'The home screen, with the widgets each user picks: valued stock, movements over the last 30 days, stock per warehouse, spend per construction site and stock below minimum. Local database with sample data.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/depositos_cps/kardex-obra.webp', alt: 'Ledger of a construction site with period balances and movements', caption: 'The ledger of a construction site: period balances and every movement with its document and its user. Voiding a consumption shows up as a reversing entry; nothing is deleted.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/depositos_cps/orden-compra.webp', alt: 'Purchase order with partial receipts', caption: 'A purchase order received in batches: ordered, received and pending per line, each receipt with its delivery note and the total in pesos and in dollars.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/depositos_cps/herramienta-historial.webp', alt: 'Tool record with its history by serial number', caption: 'A tool tracked by serial number and its whole life: registered, sent to a site, returned, broken, out to repair and back, and out to a site again.', width: 1920, height: 1120, loop: false },
     ],
   },
 
@@ -1691,8 +2033,271 @@ const en: typeof es = {
     ctaMore: 'More projects',
     gallery: [
       { kind: 'image', src: '/assets/projects/arce/mercado-oportunidades.webp', alt: 'Arce dashboard: products ranked by opportunity index and the AI report', caption: 'What to sell: products ranked by opportunity index, with its four components, and the report the AI writes from those figures. Synthetic demo data.', width: 1920, height: 1200, loop: false },
+      { kind: 'image', src: '/assets/projects/arce/mercado-informe-ia.webp', alt: 'Market report written by the AI in Arce', caption: 'The report for management: what to go after and in what order, with an entry price, who to watch and the risk for each product. Everything it says comes from the dashboard statistics. Synthetic data.', width: 1244, height: 1788, loop: false },
       { kind: 'image', src: '/assets/projects/arce/mercado-producto-ia.webp', alt: 'Product page in Arce with the AI verdict', caption: 'A product page: the AI verdict with an entry price based on the percentiles, the competitors that matter and who to sell to first. Synthetic data.', width: 1920, height: 1467, loop: false },
       { kind: 'image', src: '/assets/projects/arce/mercado-proveedor.webp', alt: 'Competitor page in Arce', caption: 'A competitor page: how much it wins per month, what it sells, to whom and at what win rate. Synthetic data.', width: 1920, height: 1200, loop: false },
+    ],
+  },
+
+  produccion: {
+    title: 'Workshop Production',
+    back: 'Back',
+    backFull: 'Back to projects',
+    caseLabel: 'case study',
+    category: 'Production · Full-stack',
+    year: '2026',
+    roleLabel: 'Role',
+    role: 'Sole developer: discovery with the workshop, data model, cutting plan, dashboard, tablets and deploy',
+    yearLabel: 'Year',
+    clientLabel: 'Client',
+    client: 'Grupo CPS, aluminum and glass window workshop',
+    code: { label: 'Code', note: 'Private · deployed at Grupo CPS, in a pilot with the workshop' },
+    stack: ['Next.js 16', 'React', 'TypeScript', 'PostgreSQL', 'Self-hosted Supabase', 'React PDF', 'Jest', 'Coolify'],
+    tagline: 'From a won order to a finished window: what gets cut, in what order and who has it.',
+    summary:
+      'The quoting platform, continued behind the factory door. When an order is won, the system builds its production order with the breakdown already calculated. The workshop lead groups jobs into batches and sees the cutting plan bar by bar, each station works from a tablet that shows only its own queue, and the warehouse goes down by what was actually sent to be cut. Before building it I tried it out with a simulator and measured it against the factory software’s data.',
+    metricValue: 'In pilot',
+    metricText:
+      'Deployed since November 2026 and tested end to end on a copy of the real database. The workshop saw it running with sample jobs and decided to start with a pilot at the cutting station.',
+    problemLabel: '01 · business problem',
+    problem: [
+      'The quoting platform solved the way in: the client builds an order and gets a price. But once the order is won a different job begins, and that one still ran on paper. The workshop lead writes up the order, runs the cut optimization in the factory software, prints it and hands it out.',
+      'With paper, nobody knows where a job stands without walking over to ask. Two jobs ready for production count on the same bars in the warehouse. And offcuts are kept, but knowing which ones exist depends on the memory of whoever does the cutting.',
+      'The goal: every order leaves the system with everything the workshop needs to cut, and every station sees what it has to do.',
+    ],
+    constraintsLabel: '02 · constraints',
+    constraintsHeading: 'What I had to work around.',
+    constraints: [
+      { title: 'The factory software is not going away', text: 'Some jobs are quoted in WinMaker and never go through the web. The system had to take those orders too, and they only exist as a PDF.' },
+      { title: 'A workshop that is not an assembly line', text: 'There are no automatic machines, and the same people cut, fit hardware and assemble. Whatever I built had to follow that way of working, not impose another one.' },
+      { title: 'Busy hands and no label printer', text: 'Tablet screens with big buttons and few decisions. And until there is a printer, the ticket for each piece shows on the screen.' },
+      { title: 'A warehouse that has not been counted', text: 'The real stock does not have its initial count yet. That is why a shortage in the warehouse is a warning, not a hard stop.' },
+    ],
+    insightLabel: 'the key decision',
+    insightHeading: 'First a simulator and a measurement; then, a single app.',
+    insight: [
+      'Before touching the database I built a simulator: a laptop playing the workshop lead and a tablet playing a station, with its own data. It let the workshop people say what was wrong before anything was built.',
+      'In parallel I measured with the company’s data instead of assuming: I read the 116 production orders in the archive and compared my bar packing against 36 real cutting diagrams from the factory software.',
+      'With that on the table, the decision was not to build a second system. The quoting platform creates the production order for each order, and the workshop comes in through its own domain to a dashboard and tablets that read the same tables. There is nothing to sync.',
+    ],
+    beforeAfterText:
+      'Same cuts, same bar and same blade, across 36 real cutting diagrams: 254 profiles and 18,795 pieces. The new packing uses fewer bars than the factory software on 10 profiles, the same on 236 and one more on 8. The point was not to beat it, but to be able to pack the bars from the system without using more aluminum than today.',
+    beforeLabel: 'Factory software',
+    beforeValue: '3,176 bars',
+    afterLabel: 'New packing',
+    afterValue: '3,170 bars',
+    decisionsLabel: '03 · technical decisions and why',
+    decisionsHeading: 'Why it is built this way.',
+    decisions: [
+      { title: 'One app, two domains', text: 'Quoting and production are the same application and the same database; each domain shows its own side. The production order comes from the order itself, with nothing exported or typed in again.' },
+      { title: 'The order is born on the win and frozen on stocking', text: 'When the order is won, its production order is created as a draft so the workshop can see it coming. When the office marks the material as stocked, the breakdown is frozen and every unit gets its code. From then on the order is never recalculated.' },
+      { title: 'Batches: group jobs to cut better', text: 'The workshop lead sends one or several jobs to the floor together and the system packs the bars across all of them. It pays off when they share profile and color: with the real 2026 orders, about one bar saved per shared profile and color.' },
+      { title: 'The cutting plan is stored with the batch', text: 'Which piece goes on which bar, which job and which window it belongs to, and what offcut is left. The tablets show that plan as is; nobody recalculates it later.' },
+      { title: 'The warehouse goes down by what is sent to be cut', text: 'Marking a job as stocked reserves its material. Sending a batch deducts what that batch cuts, and voiding it gives it back. Offcuts enter the warehouse on their own when each bar is closed, with their own code.' },
+      { title: 'A tablet per station, not per person', text: 'Each tablet signs in with its station key; whoever arrives taps their name and sees their queue. The work for each task is split among the people who came in that day.' },
+      { title: 'Read the PDF instead of asking for it to be typed in again', text: 'Jobs quoted in WinMaker come in by uploading their order PDF. The reader was tested on the 116 orders in the archive: out of 14,998 lines it failed to read 8, all with a negative length printed by the program itself.' },
+      { title: 'Everything goes into the history', text: 'Who marked it as stocked, who built the batch, who cut each bar and when. The order reads like a timeline.' },
+    ],
+    discardedLabel: '04 · what was discarded',
+    discardedHeading: 'What I ruled out along the way.',
+    discarded: [
+      { title: 'Two systems kept in sync', text: 'A separate workshop system would have meant copying orders and breakdowns from one side to the other. With a single database there is nothing that can drift.' },
+      { title: 'Pulling pieces out of a batch already started', text: 'It was discussed and ruled out: what has been cut cannot be undone. An urgent job goes into another batch, with higher priority.' },
+      { title: 'A4 sheets of tickets to cut out', text: 'That was the first way around not having a label printer. It was replaced by the ticket on the tablet screen, until printing is automatic.' },
+      { title: 'Imposing my glass cutting plan', text: 'In the measurement my plan used fewer sheets than the factory software, but the workshop cuts in a way that number does not capture. I asked how they cut first; the plan was adjusted after I showed it to them.' },
+    ],
+    solutionLabel: 'what was built',
+    solutionHeading: 'The path of a job, from the office to the station.',
+    solution: [
+      { title: 'The production order', text: 'One per project, with the breakdown of the order, where each unit goes and the cutting order as a PDF: one sheet per window with its drawing, profiles, hardware and glass.' },
+      { title: 'Stocked and reserved', text: 'One button in the office sets that job’s material aside in the warehouse, flags what is short and builds the shopping list.' },
+      { title: 'Workshop dashboard', text: 'Incoming jobs, batches with their priority, the cutting plan, how each station is doing and who has each task.' },
+      { title: 'Tablets at the stations', text: 'Aluminum cutting bar by bar, glass cutting sheet by sheet, insulated glass assembly, hardware and window assembly.' },
+      { title: 'Live view and problems', text: 'What is done, what is in progress and what is left at each station. If someone flags a problem from their tablet, it reaches the workshop lead.' },
+      { title: 'Dates and deliveries', text: 'Start and delivery date for each job, with a calendar to see how much work is ahead.' },
+    ],
+    solutionNote:
+      'The finished window leaves with a QR code that opens its page on a phone. And jobs quoted in WinMaker enter the same dashboard by uploading their order PDF, so the workshop works the same way wherever the order comes from.',
+    archLabel: 'architecture',
+    archHeading: 'From the order to the station, on the same tables.',
+    architecture: [
+      { step: 'ORD', title: 'Won order', text: 'The quoting platform creates the production order with the breakdown of the order.' },
+      { step: 'PO', title: 'Production order', text: 'A draft until stocking; after that, a frozen breakdown and one code per unit.' },
+      { step: 'BAT', title: 'Batch', text: 'One or several jobs, with their bar and sheet plan stored.' },
+      { step: 'JOB', title: 'Tasks per station', text: 'The batch is split into tasks by station and by person.' },
+      { step: 'TAB', title: 'Tablets', text: 'Each station sees its queue and marks what is done; each cut produces its ticket.' },
+      { step: 'WH', title: 'Warehouse', text: 'Reservations, deductions per batch and coded offcuts, all as movements.' },
+    ],
+    archNote:
+      'The cutting plan is a pure function over the frozen breakdown, just like the quoting platform’s pricing engine. That is why it could be measured against the factory software’s data without spinning up any service.',
+    resultsLabel: '05 · measurable result',
+    resultsHeading: 'What can be measured.',
+    results: [
+      { value: '18,795', label: 'pieces from 36 real cutting diagrams used to measure the bar packing: 3,170 bars against 3,176 from the factory software.' },
+      { value: '1.8%', label: 'fewer bars when the 11 real orders of 2026 are cut together, and up to 2.8% in a group of three.' },
+      { value: '83%', label: 'of the pieces get their cut angle from the order PDF alone; 3,503 checks without a single difference.' },
+      { value: 'In pilot', label: 'deployed since November 2026; the workshop starts with the cutting station.' },
+    ],
+    qualityLabel: 'quality & engineering',
+    qualityHeading: 'Measured with the company’s own data.',
+    quality: [
+      { metric: 'Factory orders read', value: '116 orders, 882 sheets' },
+      { metric: 'Lines the reader could not parse', value: '8 of 14,998' },
+      { metric: 'Bars against the factory software', value: '3,170 against 3,176' },
+      { metric: 'Cut angles', value: 'Extracted from the 2,641 product programs' },
+      { metric: 'End-to-end test', value: 'On a copy of the real database, with sample jobs' },
+    ],
+    qualityNote:
+      'Before adding the dashboard and the tablets I ran my own audit of what was already there and turned it into a correction plan in batches. Every migration is rehearsed twice on a copy of production before it is applied.',
+    shotsLabel: 'screenshots',
+    shotsHeading: 'The workshop, with sample jobs.',
+    learningsLabel: 'takeaways',
+    learnings: [
+      'A cheap simulator let the workshop weigh in before there was anything to redo.',
+      'Measuring against the system they already use changes the conversation: it stops being my word against habit.',
+      'The workshop knows things the data does not show: my glass plan used fewer sheets and still did not fit the way they cut.',
+      'Showing it running to the people who will use it produced fourteen concrete requests in a single meeting.',
+    ],
+    ctaHeading: 'Want to talk about this project?',
+    ctaText: 'The code is private, but I can walk you through how it is built. Write to me if your workshop or factory still runs on paper, or if you want to talk about a role.',
+    ctaContact: 'Contact',
+    ctaMore: 'More projects',
+    gallery: [
+      { kind: 'image', src: '/assets/projects/produccion/panel-taller.webp', alt: 'Workshop dashboard with incoming jobs and the ones ready to be batched', caption: 'The workshop lead’s dashboard: how many windows are ready, the incoming jobs and the ones whose material is already stocked and can be grouped into a batch. Sample jobs.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/produccion/plan-de-corte.webp', alt: 'Cutting plan of a batch, bar by bar', caption: 'The cutting plan of a batch: each bar with its pieces, which window each one belongs to and what is left over. Color groups the pieces of the same window.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/produccion/tablet-corte.webp', alt: 'Tablet at the aluminum cutting station', caption: 'The tablet at the cutting station: the bar in progress with the pieces already cut and the next one, and that person’s queue of bars.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/produccion/mesas.webp', alt: 'Progress of each workshop station and how the work is split', caption: 'How each station is doing: a problem flagged from a tablet, batch progress per task and who has what is left, with the estimated time.', width: 1920, height: 1120, loop: false },
+    ],
+  },
+
+  luxis: {
+    title: 'Luxis',
+    back: 'Back',
+    backFull: 'Back to projects',
+    caseLabel: 'case study',
+    category: 'Data & AI · Hackathon',
+    year: '2026',
+    roleLabel: 'Role',
+    role: 'Database, ingestion from the portal, AI for matching, pricing and reading tender documents, MCP server and deploy',
+    yearLabel: 'Year',
+    clientLabel: 'Origin',
+    client: 'build 101 hackathon, on a team of three · top 10 out of 100+ teams',
+    code: { label: 'Code', note: 'Public on GitHub', href: luxisMedia.repo, cta: 'View repository' },
+    stack: ['Next.js 16', 'TypeScript', 'PostgreSQL', 'pgvector', 'Drizzle', 'Supabase', 'Vercel AI SDK', 'Zod', 'MCP', 'Vercel'],
+    tagline: 'Government tenders for building-supply stores: which ones fit, at what price they are won and what paperwork is missing.',
+    summary:
+      'Luxis reads the tenders on Uruguay’s public procurement portal and tells a building-supply store which ones it can sell to, with a confidence percentage and the reason. For each tender it reads the bidding documents, works out the price that item was won at before, and flags what paperwork is missing and whether it can be obtained before the deadline. Three of us built it at build 101, a one-day hackathon, and we finished in the top 10 out of more than 100 teams that applied. My part was the database, the data and the AI that decides, calculates and reads.',
+    metricValue: 'Top 10',
+    metricText:
+      'Out of more than 100 teams that applied to build 101. From the idea to the deployed app in one day, with real data from the public procurement portal: none of the tenders, prices or AI answers were simulated.',
+    photo: {
+      src: '/assets/projects/luxis/pitch-build-101.webp',
+      alt: 'Sebastián Viglione presenting Luxis on the build 101 stage, next to his two teammates',
+      caption: 'Pitching Luxis at build 101, with my two teammates.',
+      width: 2400,
+      height: 1600,
+    },
+    problemLabel: '01 · business problem',
+    problem: [
+      'The Uruguayan State buys cement, steel, sand and metal sheets every week, yet small and mid-sized building-supply stores barely sell to it. It is not about price: it is about how much work it takes to find out and to bid.',
+      'The procurement portal searches poorly and sends no alerts. Each tender comes with bidding documents of 30 to 100 pages, sometimes spread over several files inside a ZIP or a RAR, that nobody at a store has time to read. And even after reading them, two questions stay open: at what price is it won, and what paperwork do they ask for.',
+      'The hackathon brief asked for a product where AI was indispensable. We added that it had to actually work by the end of the day.',
+    ],
+    constraintsLabel: '02 · constraints',
+    constraintsHeading: 'What we had to work around.',
+    constraints: [
+      { title: 'One day', text: 'From idea to deploy in a single day, with three people working in parallel on the same repository. Each of us had our own folders, and the contracts between modules were written before the code.' },
+      { title: 'A portal not built for integration', text: 'The data is open, but it arrives as XML in windows of a few days, with detail pages that have to be scraped and bidding documents in PDF, Word, Excel, ZIP and RAR.' },
+      { title: 'Items in free text', text: '“CHAPA GALV ACANALADA CAL24 1,08X3,05M” is a metal sheet a store sells, but no rule knows that. Without solving it there is no matching and no price history.' },
+      { title: 'An AI that cannot make things up', text: 'A store owner is going to bid with the number we show. A made-up price, or a requirement the documents do not ask for, is worse than saying nothing.' },
+    ],
+    insightLabel: 'the key decision',
+    insightHeading: 'AI for what is language; arithmetic for what is a number.',
+    insight: [
+      'The fastest thing at a hackathon is to hand everything to a model and show whatever it answers. We did not: a price “estimated” by a model cannot be defended or reproduced.',
+      'We split the problem in two. What is language goes to the model: whether a tender fits this store and with how much confidence, and what an eighty-page document requires. What is a number gets calculated: the winning price comes from real awards, in PostgreSQL, and the missing paperwork comes from crossing the requirements with what the company has and the days left.',
+      'And everything the model returns goes through a schema. If it cannot find a date in the documents, it returns empty; not an invented date.',
+    ],
+    decisionsLabel: '03 · technical decisions and why',
+    decisionsHeading: 'Why it is built this way.',
+    decisions: [
+      { title: 'The model does the matching, on a written scale', text: 'The model evaluates every open tender in the sector against the company profile, item by item, and returns a confidence percentage with the reason in one or two sentences. The scale is in the prompt (90 to 100: it sells all the main items and reaches the area; under 40: not for this company), so the number means the same thing everywhere.' },
+      { title: 'Winning price from the awards', text: 'For each item it looks up awards of the same article over the last 24 months, in the same currency and unit. The suggested price sits below the middle price without going all the way to the cheapest, and it is shown with how many awards are behind it and who wins most often.' },
+      { title: 'The same article, written differently', text: 'Descriptions are stored as vectors with pgvector, and two articles count as the same when their similarity is above 0.92. That way an item finds its awards even if the portal entered it in several different ways.' },
+      { title: 'Outlier prices, out', text: 'An award at less than a third or more than three times the middle price is almost always a data entry error: another unit, another currency or a total instead of the unit price. It stays out of the suggested price and out of the chart.' },
+      { title: 'The AI does not decide what paperwork is missing', text: 'The model extracts from the documents what paperwork is required. What is missing comes from crossing that with the company’s documents and a table of how long each one takes to obtain: if it can be done before the deadline it shows up as an opportunity, and if not there is a warning, but the tender is not discarded.' },
+      { title: 'A fast model for bulk work, a strong one on demand', text: 'Reading every open set of documents and evaluating every tender runs on the cheap model. The expensive one is kept for when someone asks to re-read a document or asks it a question. Models are named in a single file and the provider is switched with one variable.' },
+      { title: 'A read-only MCP server', text: 'The price database and the open tenders can be queried from Claude, ChatGPT or an in-house system without going through the app: four read-only tools over data that is already public.' },
+    ],
+    discardedLabel: '04 · what was discarded',
+    discardedHeading: 'What we ruled out along the way.',
+    discarded: [
+      { title: 'Deciding by keywords', text: 'Keywords work for the coarse sector filter, not for deciding whether a tender fits this company. A turnkey construction job mentions cement and is not a sale of materials.' },
+      { title: 'Letting the model estimate the price', text: 'It cannot be defended or reproduced. The price and its explanation come from the awards; the model does not touch the numbers.' },
+      { title: 'Converting currencies', text: 'Turning dollars into pesos adds one more assumption to every price. Statistics are grouped by currency and by unit.' },
+      { title: 'Storing the tender files', text: 'The extracted text is stored and the original is linked on the portal. Less infrastructure to set up in a day and nothing to keep in sync.' },
+    ],
+    solutionLabel: 'what was built',
+    solutionHeading: 'From “what do you sell” to “bid on this one”.',
+    solution: [
+      { title: 'Getting to know the company', text: 'The profile is built by uploading files or the store’s website, or through a chat or voice interview that asks only for what is missing.' },
+      { title: 'Tenders that fit', text: 'A dashboard with the open tenders sorted by confidence, each with its summary and the reason.' },
+      { title: 'The documents, read', text: 'What is being bought, how much, where it is delivered and when it closes, with the requirements, the key dates and the risky clauses.' },
+      { title: 'The price it is won at', text: 'For each item: the range where half of the awards landed, the suggested price and who wins it most often.' },
+      { title: 'What paperwork is missing', text: 'Each requirement against what the company already has, with how long the missing ones take and whether there is time before the deadline.' },
+      { title: 'The database, from your own AI', text: 'Winning price for an article, pricing for a whole list, open tenders and the full record of a tender, over MCP.' },
+    ],
+    solutionNote:
+      'There were three of us. I built the database and the schema, the ingestion from the portal, the matching, the winning price, the reading of the documents with the missing paperwork, the MCP server, the integration and the deploy. Sign-up, the company profile, the voice interview and the chat with the documents, plus a good part of the interface, the calendar and the notifications, are my two teammates’ work.',
+    archLabel: 'architecture',
+    archHeading: 'From the portal to a recommendation with a price.',
+    architecture: [
+      { step: '01', title: 'Public procurement portal', text: 'XML reports in windows of days, detail pages and tender files.' },
+      { step: '02', title: 'Ingestion', text: 'Normalizes dates, currencies and text; unpacks ZIP and RAR and extracts the text from PDF, Word and Excel.' },
+      { step: '03', title: 'PostgreSQL + pgvector', text: 'Tenders, items, awards and bidders, with descriptions and document paragraphs stored as vectors.' },
+      { step: '04', title: 'AI with structured output', text: 'Matching and document reading against Zod schemas, at temperature 0.' },
+      { step: '05', title: 'Calculation', text: 'Winning price with percentiles in SQL; missing paperwork with rules and lead times.' },
+      { step: '06', title: 'App and MCP', text: 'Next.js on Vercel: dashboard, tender page, chat and calendar, plus the MCP server.' },
+    ],
+    archNote:
+      'The routes that talk to the portal run in São Paulo: from the United States, the portal drops the connection. We found out on the first deploy.',
+    resultsLabel: '05 · measurable result',
+    resultsHeading: 'What can be measured.',
+    results: [
+      { value: 'Top 10', label: 'out of more than 100 teams that applied to the hackathon, with the app deployed in one day on real data from the portal.' },
+      { value: '8 of 10', label: 'real opportunities found when evaluating the matching on 20 hand-labeled cases, with no false positives.' },
+      { value: '65,254', label: 'awards analyzed to calculate winning prices, with data since 2024 (as of December 2, 2026).' },
+      { value: '4', label: 'read-only tools on the MCP server, to query prices and tenders from another AI or from an in-house system.' },
+    ],
+    qualityLabel: 'quality & engineering',
+    qualityHeading: 'How it was measured.',
+    quality: [
+      { metric: 'Matching evaluation', value: '20 hand-labeled cases' },
+      { metric: 'At a confidence threshold of 40', value: 'Precision 1.00 · recall 0.80' },
+      { metric: 'At a confidence threshold of 60', value: 'Precision 1.00 · recall 0.50' },
+      { metric: 'Model outputs', value: 'Validated against Zod schemas' },
+      { metric: 'Winning price', value: 'SQL over awards, outliers removed' },
+    ],
+    qualityNote:
+      'It is 20 cases: enough to choose a threshold and to see that it does not recommend just anything, not enough for a statistic. The cases and the result are in the repository.',
+    shotsLabel: 'screenshots',
+    shotsHeading: 'Inside Luxis, with a sample store.',
+    learningsLabel: 'takeaways',
+    learnings: [
+      'With the clock running, writing the contracts between modules before the code is what let three people work in parallel without stepping on each other.',
+      'The hard part of public data is not getting it: it is that the same article is written in many ways and with data entry errors.',
+      'Measuring, even with 20 cases, changes the discussion: the threshold stopped being an opinion.',
+      'An AI product is easier to defend when you can say what the model does and what it does not.',
+    ],
+    ctaHeading: 'Want to talk about this project?',
+    ctaText: 'The code is public. If you want to see how it is built, or you are thinking about something similar for your company, write to me.',
+    ctaContact: 'Contact',
+    ctaMore: 'More projects',
+    gallery: [
+      { kind: 'image', src: '/assets/projects/luxis/licitaciones.webp', alt: 'Luxis dashboard with tenders sorted by match', caption: 'The dashboard: each tender with its match score, the reason in one sentence, what the store can sell, the paperwork status and the estimated amount. Sample company, real tenders.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/luxis/licitacion.webp', alt: 'Tender page in Luxis with the summary of the bidding documents', caption: 'A tender page: whether it is worth it and why, whether the paperwork can be ready in time and the bidding documents summed up in a paragraph.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/luxis/precio-ganador.webp', alt: 'Historical winning price per article in Luxis', caption: 'The price it is won at: the range where half of the winning bids landed, the suggested price, the latest award and who usually wins. Public procurement data.', width: 1920, height: 1120, loop: false },
+      { kind: 'image', src: '/assets/projects/luxis/mcp.webp', alt: 'Luxis MCP server queried from an assistant', caption: 'The same database from another AI: a question, the call to the MCP server tool and the real answer from the database, with the guide to connect it.', width: 1920, height: 1120, loop: false },
     ],
   },
 

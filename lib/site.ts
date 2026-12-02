@@ -7,3 +7,7 @@ export const contact = {
 export const arceMedia = {
   repo: 'https://github.com/SebaViglione/ARCE-LICITACIONES-IA',
 };
+
+export const luxisMedia = {
+  repo: 'https://github.com/SebaViglione/Luxis',
+};

@@ -8,10 +8,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Lenis from 'lenis';
-import { ArrowDown, ArrowRight, ExternalLink, Languages, Mail, Send } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, ExternalLink, Languages, Mail, Send } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '@/components/BrandIcons';
 import { CustomCursor } from '@/components/CustomCursor';
-import { BackgroundGrid } from '@/components/BackgroundGrid';
 import { ProjectShowcase } from '@/components/ProjectShowcase';
 import { ReasonsGrid, ServicesGrid } from '@/components/ServiceSections';
 import { SiteCard } from '@/components/SiteCard';
@@ -365,11 +364,23 @@ export function LandingPage({ locale }: { locale: Locale }) {
       </motion.header>
 
       <section id="inicio" className="hero-section relative flex flex-col justify-center overflow-hidden pt-20">
-        <BackgroundGrid />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg-primary to-transparent" aria-hidden="true" />
-
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-14 pt-10 md:px-8 md:pt-16 lg:pb-16">
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_360px]">
+        {/* Fondo: el pitch de Luxis en build 101, a todo el ancho. En celular es una franja arriba que se funde
+            antes del texto; en escritorio ocupa todo el hero y el degradé deja leer el texto a la izquierda. */}
+        <div className="absolute inset-x-0 top-0 h-[64svh] lg:inset-0 lg:h-auto" aria-hidden="true">
+          <Image
+            src="/assets/projects/luxis/pitch-build-101.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[66%_18%] brightness-[0.78] saturate-[0.85] lg:object-[72%_22%] lg:brightness-[0.72]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-bg-primary/40 via-bg-primary/45 to-bg-primary lg:bg-gradient-to-r lg:from-bg-primary lg:via-bg-primary/80 lg:to-bg-primary/10" />
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-bg-primary/80 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 hidden h-[48%] bg-gradient-to-t from-bg-primary via-bg-primary/75 to-transparent lg:block" />
+        </div>
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-14 pt-[38svh] md:px-8 lg:pb-16 lg:pt-16">
+          <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
             <div>
               <div className="hero-mobile-portrait mb-7 flex items-center gap-4 lg:hidden">
                 <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-border bg-bg-secondary">
@@ -417,24 +428,15 @@ export function LandingPage({ locale }: { locale: Locale }) {
               </div>
             </div>
 
-            <figure className="hero-portrait relative hidden overflow-hidden rounded-2xl border border-border bg-bg-secondary/70 lg:block">
-              <div className="relative aspect-[4/5]">
-                <Image
-                  src="/assets/img/profile.webp"
-                  alt={dict.hero.portraitAlt}
-                  fill
-                  priority
-                  sizes="360px"
-                  className="object-contain object-bottom saturate-[0.85]"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-bg-secondary/95" aria-hidden="true" />
-              </div>
-              <figcaption className="flex items-center justify-between gap-3 border-t border-border bg-bg-primary px-4 py-3">
-                <span className="text-[13px] font-semibold text-text-primary">{dict.hero.portraitName}</span>
-                <span className="text-right font-mono text-[11px] text-accent">{dict.hero.portraitRole}</span>
-              </figcaption>
-              <BorderBeam size={120} duration={10} borderWidth={1.5} />
-            </figure>
+            <Link
+              href={localizedHref(locale, '/luxis')}
+              className="hero-portrait group inline-flex w-fit items-center gap-2 justify-self-start rounded-md border border-border/80 bg-bg-primary/70 px-3 py-2 font-mono text-[12px] text-text-secondary backdrop-blur transition-colors hover:border-accent/60 hover:text-text-primary lg:justify-self-end"
+              aria-label={dict.hero.pitchAlt}
+            >
+              <span className="pulse-dot" />
+              {dict.hero.pitchCaption}
+              <ArrowUpRight size={14} className="text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
           </div>
 
           <div className="mt-14 border-t border-border pt-8">

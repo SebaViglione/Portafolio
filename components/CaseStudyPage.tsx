@@ -62,7 +62,7 @@ const isBrowserShot = (shot: { kind: string; width: number; height: number }) =>
   shot.kind === 'image' && shot.width / shot.height >= 1.5;
 
 /**
- * Template único de los tres case studies. La estructura fija son cinco puntos
+ * Template único de los case studies. La estructura fija son cinco puntos
  * numerados (problema, restricciones, decisiones, descartes, resultado); el
  * resto de secciones (qué se construyó, admin, diagrama, arquitectura,
  * seguridad, demo, capturas) se muestran solo si el contenido las trae.
@@ -241,6 +241,22 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: CaseStud
         <p className="case-block mt-16 max-w-3xl border-l-2 border-accent pl-5 text-lg leading-[1.7] text-text-secondary md:text-xl">
           {c.summary}
         </p>
+
+        {c.photo ? (
+          <figure className="case-block mt-12">
+            <div className="overflow-hidden rounded-md border border-border bg-bg-secondary">
+              <Image
+                src={c.photo.src}
+                alt={c.photo.alt}
+                width={c.photo.width}
+                height={c.photo.height}
+                sizes="(min-width: 1024px) 1024px, 100vw"
+                className="h-auto w-full"
+              />
+            </div>
+            <figcaption className="mt-3 text-[14px] leading-[1.5] text-text-muted">{c.photo.caption}</figcaption>
+          </figure>
+        ) : null}
 
         {/* 01 · Problema de negocio */}
         <section className="case-block mt-20 grid gap-8 md:grid-cols-[200px_1fr] md:gap-12">
